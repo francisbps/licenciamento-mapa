@@ -1,4 +1,4 @@
-/* Serviço Cívico PT · base comum, versão 1 (29/11/2026).
+/* Serviço Cívico PT · base comum, versão 1.1 (29/11/2026).
    Faixa do serviço, barra do site e rodapé, iguais em Concursos PT, Voz Cidadã PT e Licenciamento PT.
    Este ficheiro é o mesmo nos três sites: altere a cópia de referência e copie-a para os três.
    Cada site define só a sua cor, no seu próprio CSS:
@@ -106,6 +106,14 @@
 .sc-rodape-fim::before { content: ""; display: block; height: 1px; margin-bottom: 16px; background: var(--sc-linha); }
 .sc-rodape-fim p { max-width: 960px; font-size: 13px; line-height: 20px; }
 
+/* Entre 1081 e 1199 px a barra aperta um pouco, para caber numa só linha. */
+@media (min-width: 1081px) and (max-width: 1199px) {
+  .sc-barra .sc-in { gap: 8px 16px; }
+  .sc-menu { gap: 4px 12px; }
+  .sc-nav { gap: 2px; }
+  .sc-nav a, .sc-nav button, .sc-util > a { padding-left: 8px; padding-right: 8px; }
+}
+
 /* Ecrãs estreitos: o menu abre por baixo da barra. */
 @media (max-width: 1080px) {
   .sc-menu-btn { display: inline-flex; }
@@ -133,6 +141,14 @@
   .sc-rodape .sc-lks, .sc-rodape .sc-sites { display: flex; flex-wrap: wrap; gap: 0 20px; margin-top: 0; }
   .sc-rodape .sc-lks a, .sc-rodape .sc-sites a { display: inline-block; padding: 11px 0; }
   .sc-rodape .sc-sites span { display: none; }
+}
+/* Ecrãs muito estreitos: logótipo e botão do menu mais compactos, para caberem lado a lado. */
+@media (max-width: 374px) {
+  .sc-logo { gap: 8px; }
+  .sc-logo svg, .sc-logo .sc-simbolo { width: 32px; height: 32px; }
+  .sc-logo .sc-nome { font-size: 17px; }
+  .sc-logo .sc-beta { display: none; }
+  .sc-menu-btn { gap: 6px; padding: 0 10px; }
 }
 @media print { .sc-faixa, .sc-barra, .sc-rodape-cols, .sc-rodape-fim::before { display: none !important; } .sc-rodape { background: none; border: 0; } }
 @media (prefers-reduced-motion: no-preference) { .sc-nav a, .sc-nav button, .sc-util > a, .sc-chip { transition: background .12s, color .12s, border-color .12s; } }
