@@ -6,10 +6,9 @@
 <title>Mapa de Condicionantes</title>
 <script src="../i18n.js"></script>
 <meta name="description" content="Escreva a morada e veja as servidões e restrições de utilidade pública que se aplicam ao local: REN, RAN, domínio hídrico, património classificado, áreas protegidas, Rede Natura 2000 e outras.">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../vendor/leaflet/leaflet.css">
+<link rel="preload" href="../letras/public-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../letras/public-sans.css">
 <style>
 /* Layout: painel lateral (pesquisa, resultado, camadas) + mapa; em telemóvel o painel fica por baixo do mapa. Mesmas cores da app Licenciamento de Obras. */
 :root {
@@ -108,7 +107,7 @@ html.embed aside > div:first-child { padding-top: 0; }
 </aside>
 <div id="map" role="application" aria-label="Mapa"></div>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="../vendor/leaflet/leaflet.js"></script>
 <script>
 (function () {
   const APP_URL = "../";

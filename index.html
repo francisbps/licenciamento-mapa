@@ -8,9 +8,8 @@
 <script src="i18n.js"></script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%231f4e8c'/%3E%3Cpath d='M24 9.5 38.5 22.5H34.5V36.5a2.5 2.5 0 0 1-2.5 2.5H16a2.5 2.5 0 0 1-2.5-2.5V22.5H9.5Z' fill='%23fff'/%3E%3Cpath d='M18.5 29 22.5 33 30 25' fill='none' stroke='%23c2562b' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#16202c">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap">
+<link rel="preload" href="letras/public-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="letras/public-sans.css">
 <link rel="stylesheet" href="sc.css">
 <style>
 /* Marca "Licenciamento PT": azul azulejo (marca, ações) + terracota (destaque).
@@ -427,7 +426,6 @@ details.gd summary .count { font-family: var(--f-mono); font-weight: 400; color:
         <li><b>Mapa:</b> as imagens do mapa vêm do OpenStreetMap e da Esri (satélite). As camadas oficiais vêm da Direção-Geral do Território, do ICNF, da APA e do Património Cultural. Estes serviços recebem a zona do mapa que está a ver.</li>
         <li><b>Intermediário:</b> alguns pedidos aos serviços oficiais passam por uma função nossa no Supabase, só para contornar limites técnicos do navegador. Não guarda os pedidos.</li>
         <li><b>Alojamento:</b> o site está no GitHub Pages, que pode registar o endereço IP de quem visita, como qualquer servidor web.</li>
-        <li><b>Tipos de letra:</b> vêm do Google Fonts.</li>
       </ul>
       <p>Nenhum destes pedidos inclui o nome, o NIF ou os outros dados do requerente.</p>
       <h3>Contacto</h3>

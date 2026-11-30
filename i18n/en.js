@@ -1347,7 +1347,6 @@ window.I18N_EN = {
 "Terreno sem construção": "Undeveloped land",
 "Tipo de intervenção": "Type of intervention",
 "Tipo de obra": "Type of works",
-"Tipos de letra:": "Fonts:",
 "Toldo, reclamo ou letreiro": "Awning, sign or lettering",
 "Toldos": "Awnings",
 "Toldos, reclamos e letreiros seguem o regulamento municipal de publicidade e de ocupação do espaço público; muitas vezes basta uma mera comunicação no Balcão do Empreendedor.": "Awnings, signs and lettering follow the municipal regulation on advertising and on occupying public space; often a simple notification on the Balcão do Empreendedor is enough.",
@@ -1441,7 +1440,6 @@ window.I18N_EN = {
 "provável": "likely",
 "sem resposta": "no answer",
 "só neste navegador": "only in this browser",
-"vêm do Google Fonts.": "come from Google Fonts.",
 "© OpenStreetMap": "© OpenStreetMap",
 "À câmara municipal, até 5 dias antes (art. 80.º-A), e afixar o aviso da obra": "To the municipal council, at least 5 days before (art. 80.º-A), and put up the site notice",
 "À câmara municipal, na plataforma eletrónica.": "To the municipal council, on its online platform.",
@@ -1587,7 +1585,6 @@ window.I18N_EN = {
 "<b>Mapa:</b> as imagens do mapa vêm do OpenStreetMap e da Esri (satélite). As camadas oficiais vêm da Direção-Geral do Território, do ICNF, da APA e do Património Cultural. Estes serviços recebem a zona do mapa que está a ver.": "<b>Map:</b> map images come from OpenStreetMap and Esri (satellite). Official layers come from Direção-Geral do Território, ICNF, APA and Património Cultural. These services receive the map area you are viewing.",
 "<b>Intermediário:</b> alguns pedidos aos serviços oficiais passam por uma função nossa no Supabase, só para contornar limites técnicos do navegador. Não guarda os pedidos.": "<b>Intermediary:</b> some requests to official services go through a function of ours on Supabase, only to work around technical browser limits. It does not store the requests.",
 "<b>Alojamento:</b> o site está no GitHub Pages, que pode registar o endereço IP de quem visita, como qualquer servidor web.": "<b>Hosting:</b> the site is on GitHub Pages, which may log the IP address of visitors, like any web server.",
-"<b>Tipos de letra:</b> vêm do Google Fonts.": "<b>Fonts:</b> served by Google Fonts.",
 "Para questões de privacidade, escreva para <a href=\"mailto:contacto@licenciamentopt.com\">contacto@licenciamentopt.com</a>. Se nos escrever, usamos o seu email só para responder.": "For privacy questions, write to <a href=\"mailto:contacto@licenciamentopt.com\">contacto@licenciamentopt.com</a>. If you write to us, we use your email only to reply.",
 "O enquadramento é <b>provável</b>: a decisão é sempre da câmara municipal.": "The classification is <b>likely</b>: the decision is always made by the municipal council.",
 "Contacto: <a href=\"mailto:contacto@licenciamentopt.com\">contacto@licenciamentopt.com</a>.": "Contact: <a href=\"mailto:contacto@licenciamentopt.com\">contacto@licenciamentopt.com</a>."

@@ -1,6 +1,7 @@
-/* Serviço Cívico PT · base comum, versão 1.1 (29/11/2026).
+/* Serviço Cívico PT · base comum, versão 1.2 (30/11/2026).
    Faixa do serviço, barra do site e rodapé, iguais em Concursos PT, Voz Cidadã PT e Licenciamento PT.
    Este ficheiro é o mesmo nos três sites: altere a cópia de referência e copie-a para os três.
+   A letra Public Sans vem da pasta letras/ do próprio site: ligue letras/public-sans.css antes deste ficheiro.
    Cada site define só a sua cor, no seu próprio CSS:
      --sc-cor (cor do site), --sc-cor-forte (ao passar o rato), --sc-cor-suave (fundo do item ativo),
      --sc-sobre-cor (texto sobre a cor) e --sc-marca (traço do site ativo na faixa escura).
