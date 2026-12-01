@@ -1558,7 +1558,7 @@ window.I18N_EN = {
 "Fechar": "Close",
 "Claro": "Light",
 "Modo simples": "Simple mode",
-"Sites do Serviço Cívico PT": "Serviço Cívico PT sites",
+"Sites da Ponte Cívica PT": "Ponte Cívica PT sites",
 "De onde vêm os dados": "Where the data comes from",
 "Este site": "This site",
 "ICNF e APA": "ICNF and APA",
