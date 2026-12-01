@@ -8,6 +8,7 @@
 <script src="i18n.js"></script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%231f4e8c'/%3E%3Cpath d='M24 9.5 38.5 22.5H34.5V36.5a2.5 2.5 0 0 1-2.5 2.5H16a2.5 2.5 0 0 1-2.5-2.5V22.5H9.5Z' fill='%23fff'/%3E%3Cpath d='M18.5 29 22.5 33 30 25' fill='none' stroke='%23c2562b' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#16202c">
+<script src="sc-tema.js"></script>
 <link rel="preload" href="letras/public-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="letras/public-sans.css">
 <link rel="stylesheet" href="sc.css">
@@ -734,6 +735,8 @@ details.gd summary .count { font-family: var(--f-mono); font-weight: 400; color:
   // Menu (no telemóvel abre por baixo da barra) e modos guardados neste navegador.
   const PREF = "licenciamento-pt-pref";
   const pref = (() => { try { return JSON.parse(localStorage.getItem(PREF) || "{}"); } catch (e) { return {}; } })();
+  // O tema passou para sc-tema.js (igual nos três sites) e a língua para o campo "lingua" (i18n.js).
+  delete pref.tema; delete pref.lang;
   const guardarPref = () => { try { localStorage.setItem(PREF, JSON.stringify(pref)); } catch (e) {} };
   function fecharMenu() { $("menu").classList.remove("aberto"); $("menuBtn").setAttribute("aria-expanded", "false"); }
   $("menuBtn").addEventListener("click", () => { const a = $("menu").classList.toggle("aberto"); $("menuBtn").setAttribute("aria-expanded", String(a)); });
@@ -743,19 +746,13 @@ details.gd summary .count { font-family: var(--f-mono); font-weight: 400; color:
     $("btnModo").textContent = tec ? "Modo técnico" : "Modo simples";
   }
   $("btnModo").addEventListener("click", () => { pref.modo = pref.modo === "simples" ? "tecnico" : "simples"; guardarPref(); aplicarModo(); toast(pref.modo === "simples" ? "Modo simples: sem artigos nem referências legais." : "Modo técnico: com artigos e referências legais."); });
-  function temaAtual() { return pref.tema || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); }
-  function aplicarTema() {
-    if (pref.tema) document.documentElement.dataset.theme = pref.tema; else delete document.documentElement.dataset.theme;
-    $("btnTema").textContent = temaAtual() === "dark" ? "Claro" : "Escuro";
-  }
-  $("btnTema").addEventListener("click", () => { pref.tema = temaAtual() === "dark" ? "light" : "dark"; guardarPref(); aplicarTema(); });
   // Língua: o botão mostra a outra língua (EN no site em português, PT no site em inglês).
   const LANG = (window.I18N && I18N.lang) || "pt";
   $("btnLang").textContent = LANG === "en" ? "PT" : "EN";
   $("btnLang").setAttribute("aria-label", LANG === "en" ? "Ver em português" : "View in English");
   $("btnLang").title = LANG === "en" ? "Ver em português" : "View in English";
   $("btnLang").addEventListener("click", () => { if (window.I18N) I18N.mudar(LANG === "en" ? "pt" : "en"); });
-  aplicarModo(); aplicarTema();
+  aplicarModo();
   window.addEventListener("hashchange", aplicarVista);
   window.addEventListener("popstate", aplicarVista);
   document.addEventListener("click", (e) => { const b = e.target.closest("[data-ir]"); if (b) { e.preventDefault(); ir(b.dataset.ir); } });

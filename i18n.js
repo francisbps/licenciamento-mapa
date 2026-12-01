@@ -6,10 +6,12 @@
 (function () {
   var PREF = "licenciamento-pt-pref";
   function lerPref() { try { return JSON.parse(localStorage.getItem(PREF) || "{}") || {}; } catch (e) { return {}; } }
-  function gravar(l) { var p = lerPref(); p.lang = l; try { localStorage.setItem(PREF, JSON.stringify(p)); } catch (e) {} }
+  // A língua escolhida fica no campo "lingua". O campo antigo, "lang", deixou de contar a 1/12/2026,
+  // para o site voltar a abrir em português em todos os navegadores; quem quiser inglês escolhe "EN" outra vez.
+  function gravar(l) { var p = lerPref(); p.lingua = l; delete p.lang; try { localStorage.setItem(PREF, JSON.stringify(p)); } catch (e) {} }
   var m = /[?&]lang=(en|pt)\b/.exec(location.search);
   if (m) gravar(m[1]);
-  var lang = (m ? m[1] : lerPref().lang) === "en" ? "en" : "pt";
+  var lang = (m ? m[1] : lerPref().lingua) === "en" ? "en" : "pt";
   document.documentElement.lang = lang === "en" ? "en" : "pt-PT";
   var script = document.currentScript;
   var base = script ? script.src.replace(/i18n\.js(\?.*)?$/, "") : "";
