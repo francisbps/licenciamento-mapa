@@ -1,0 +1,6 @@
+/* Ponte Cívica PT · letra JetBrains Mono (títulos, menus e botões do estilo "tech"), servida pelo próprio site.
+   Pesos 400, 700 e 800, só latim. Licença SIL Open Font License 1.1: ver OFL-JetBrainsMono.txt nesta pasta.
+   Igual nos quatro sites; ligue-o antes de sc-tech.css. */
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:400;font-display:swap;src:url("jetbrains-mono-400.woff2") format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:500 700;font-display:swap;src:url("jetbrains-mono-700.woff2") format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:800 900;font-display:swap;src:url("jetbrains-mono-800.woff2") format("woff2")}

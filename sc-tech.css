@@ -1,0 +1,36 @@
+/* Ponte Cívica PT · camada "tech", versão 1.0 (6/12/2026). Igual nos quatro sites: altere a cópia de referência
+   (kit/sc-tech.css) e copie-a para os quatro.
+   Liga-se no fim do <head>, depois do CSS do site, com letras/jetbrains-mono.css antes dela.
+   Muda só o aspeto: letra mono nos títulos, menus e botões, grelha de fundo, fundos mais escuros,
+   cursor no título principal, "## " nos títulos de secção e "~/" na faixa. O texto corrido fica em Public Sans. */
+:root{--t-mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;--t-grid:rgba(15,23,32,.05)}
+@media (prefers-color-scheme: dark){html:root:not([data-theme="light"]){
+ --t-grid:rgba(124,196,228,.06);
+ --sc-papel:#0a1016;--sc-sup:#0f1720;--sc-linha:#1f2c3a;--sc-chip:#141e29;--sc-faixa:#060a0e;
+ --paper:#0a1016;--surface:#0f1720;--line:#1f2c3a;--chip:#141e29;
+ --bg:#0a1016;--panel:#0f1720;--field:#0b131b;--chip-bg:#141e29}}
+html:root[data-theme="dark"]{
+ --t-grid:rgba(124,196,228,.06);
+ --sc-papel:#0a1016;--sc-sup:#0f1720;--sc-linha:#1f2c3a;--sc-chip:#141e29;--sc-faixa:#060a0e;
+ --paper:#0a1016;--surface:#0f1720;--line:#1f2c3a;--chip:#141e29;
+ --bg:#0a1016;--panel:#0f1720;--field:#0b131b;--chip-bg:#141e29}
+body{background-image:linear-gradient(var(--t-grid) 1px,transparent 1px),linear-gradient(90deg,var(--t-grid) 1px,transparent 1px)!important;background-size:32px 32px!important}
+/* letra mono: títulos, faixa, barra, botões, etiquetas e números; o texto corrido fica em Public Sans */
+h1,h2,h3,h4,.sc-faixa,.sc-barra,.sc-nome,.sc-nav,.sc-util,.sc-beta,.sc-rodape h2,.sc-rodape h3,
+button,.btn,[class*="btn"],select,input,label,.sc-chip,th,kbd,code{font-family:var(--t-mono)!important}
+h1{letter-spacing:-.03em!important}
+h2,h3{letter-spacing:-.02em!important}
+/* o título principal ganha o cursor a piscar */
+h1:first-of-type::after{content:"";display:inline-block;width:.5em;height:.85em;margin-left:.15em;vertical-align:-.05em;background:var(--sc-cor);animation:t-pisca 1.1s steps(1) infinite}
+@keyframes t-pisca{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){h1::after{animation:none!important}}
+/* secções como cabeçalhos de markdown */
+main h2::before{content:"## ";opacity:.45;font-weight:400}
+/* faixa escura como caminho de pastas */
+.sc-faixa .sc-faixa-nome::before{content:"~/";color:#7cc4e4;margin-right:2px}
+/* cantos mais secos e linhas finas, como janelas de editor */
+.sc-barra{border-bottom:1px solid var(--sc-linha)!important}
+/* a letra mono é mais larga: menus um pouco mais compactos para caberem numa linha */
+.sc-nav a,.sc-nav button,.sc-util a,.sc-util button{font-size:14px!important;letter-spacing:-.03em}
+@media (max-width:600px){.sc-faixa{font-size:12px!important;letter-spacing:-.03em}.sc-faixa a{white-space:nowrap}}
+@media print{body{background-image:none!important}h1::after,h2::before{content:none!important}}
