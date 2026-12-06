@@ -713,6 +713,8 @@ window.I18N_EN = {
 "Licenciamento": "Licensing",
 "Licenciamento PT": "Licenciamento PT",
 "Licenciamento PT, início": "Licenciamento PT, home",
+"Licenciamento PT, em desenvolvimento, início": "Licenciamento PT, in development, home",
+"em desenvolvimento": "in development",
 "Licença": "Licence",
 "Licença de ocupação da via pública": "Licence to occupy the public road",
 "Licença ou autorização de utilização, ou comunicação de utilização": "Use licence or authorisation, or notification of use",
