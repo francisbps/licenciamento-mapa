@@ -1,4 +1,4 @@
-/* Ponte Cívica PT · camada "tech", versão 1.0 (6/12/2026). Igual nos quatro sites: altere a cópia de referência
+/* Ponte Cívica PT · camada "tech", versão 1.1 (6/12/2026). Igual nos quatro sites: altere a cópia de referência
    (kit/sc-tech.css) e copie-a para os quatro.
    Liga-se no fim do <head>, depois do CSS do site, com letras/jetbrains-mono.css antes dela.
    Muda só o aspeto: letra mono nos títulos, menus e botões, grelha de fundo, fundos mais escuros,
@@ -14,7 +14,14 @@ html:root[data-theme="dark"]{
  --sc-papel:#0a1016;--sc-sup:#0f1720;--sc-linha:#1f2c3a;--sc-chip:#141e29;--sc-faixa:#060a0e;
  --paper:#0a1016;--surface:#0f1720;--line:#1f2c3a;--chip:#141e29;
  --bg:#0a1016;--panel:#0f1720;--field:#0b131b;--chip-bg:#141e29}
-body{background-image:linear-gradient(var(--t-grid) 1px,transparent 1px),linear-gradient(90deg,var(--t-grid) 1px,transparent 1px)!important;background-size:32px 32px!important}
+/* grelha presa ao conteúdo: as linhas verticais caem nas margens da coluna de conteúdo do kit
+   (largura máxima 1200px menos 24px de cada lado; 16px no telemóvel), dividida em --t-n colunas iguais.
+   Com 47 colunas, layouts de 1, 2, 3 ou 4 colunas com 1 coluna de intervalo ficam todos em cima das linhas. */
+:root{--t-pad:24px;--t-n:47}
+@media (max-width:640px){:root{--t-pad:16px;--t-n:15}}
+body{background-image:linear-gradient(90deg,var(--t-grid) 1px,transparent 1px),linear-gradient(var(--t-grid) 1px,transparent 1px)!important;
+ background-size:calc((min(100%,var(--sc-largura,1200px)) - 2*var(--t-pad))/var(--t-n)) 100%,100% 24px!important;
+ background-position:50% 0,0 0!important;background-repeat:repeat-x,repeat-y!important}
 /* letra mono: títulos, faixa, barra, botões, etiquetas e números; o texto corrido fica em Public Sans */
 h1,h2,h3,h4,.sc-faixa,.sc-barra,.sc-nome,.sc-nav,.sc-util,.sc-beta,.sc-rodape h2,.sc-rodape h3,
 button,.btn,[class*="btn"],select,input,label,.sc-chip,th,kbd,code{font-family:var(--t-mono)!important}
