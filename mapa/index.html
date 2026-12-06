@@ -226,14 +226,14 @@ html.embed aside > div:first-child { padding-top: 0; }
   $("layers").addEventListener("change", (e) => { const l = LAYERS.find((x) => x.id === e.target.dataset.l); if (l) mostrarCamada(l, e.target.checked); desenhar(); });
   const ligada = (id) => { const c = document.querySelector(`#layers [data-l="${id}"]`); return !!(c && c.checked); };
 
-  let marker = null, local = { morada: "", concelho: "", freguesia: "" }, achados = {}, ger = 0, ultimaQ = "", estado = {}, muni = null;
+  let marker = null, local = { morada: "", concelho: "", freguesia: "" }, achados = {}, ger = 0, ultimaQ = "", estado = {}, muni = null, ordem = null;
   const PIN = L.divIcon({ className: "pin", iconSize: [28, 40], iconAnchor: [14, 40],
     html: '<svg viewBox="0 0 28 40" width="28" height="40" aria-hidden="true"><path d="M14 1C7 1 1.5 6.4 1.5 13.3 1.5 22.5 14 39 14 39s12.5-16.5 12.5-25.7C26.5 6.4 21 1 14 1z" fill="#b3261e" stroke="#fff" stroke-width="2"/><circle cx="14" cy="13.5" r="4.6" fill="#fff"/></svg>' });
   // Tira o pin e o resultado (morada apagada ou alterada) e avisa a app.
   function limpar() {
     ger++; ultimaQ = "";
     if (marker) { map.removeLayer(marker); marker = null; }
-    achados = {}; estado = {}; muni = null; local = { morada: "", concelho: "", freguesia: "" };
+    achados = {}; estado = {}; muni = null; ordem = null; local = { morada: "", concelho: "", freguesia: "" };
     $("where").hidden = true; $("cta").hidden = true;
     $("res").innerHTML = `<p class="note">Ainda não escolheu um local.</p>`;
     if (EMBED) window.parent.postMessage({ tipo: "licenciamento-mapa", dados: { k: [] }, limpo: true }, location.origin);
@@ -427,13 +427,44 @@ html.embed aside > div:first-child { padding-top: 0; }
       const links = [m && m.condicionantes && `<a href="${esc(m.condicionantes)}" target="_blank" rel="noopener">Planta de condicionantes</a>`, m && m.geoportal && `<a href="${esc(m.geoportal)}" target="_blank" rel="noopener">Geoportal da câmara</a>`, `<a href="https://snit-mais.dgterritorio.gov.pt/portalsnit/" target="_blank" rel="noopener">PDM no SNIT (DGT)</a>`].filter(Boolean);
       h += `<p class="links">${links.join(" · ")}</p>`;
     }
+    h += `<h3 class="sub">Ordenamento do PDM</h3>`;
+    if (ordem) {
+      const linhaO = (x) => `<div class="row"><span class="sw" style="background:var(--muted)"></span><div><span class="d">${esc(x.tipo)}</span><b>${esc(x.nome)}</b>${x.d ? `<span class="d">${esc(x.d)}</span>` : ""}${x.nota ? `<span class="d">${esc(x.nota)}</span>` : ""}</div><span></span></div>`;
+      if (!ordem.tem) h += `<p class="note">Ainda não temos o ordenamento do PDM guardado para este concelho.</p>`;
+      else {
+        h += ordem.linhas.map(linhaO).join("");
+        if (!ordem.planos) h += `<p class="note">Nenhum plano de pormenor, plano de urbanização ou loteamento registado neste ponto.</p>`;
+      }
+    }
     $("res").innerHTML = h;
+  }
+
+  // Ordenamento do PDM (qualificação do solo, planos, loteamentos): informação, não condicionante.
+  // A qualificação vem da câmara quando a publica; senão da carta CRUS da DGT, que pode estar atrasada.
+  function ordenamento(dl, lat, lng) {
+    const fs = Object.entries(dl.fontes).filter(([, v]) => v.ordenamento);
+    const t = (f) => (dl.fontes[f] && dl.fontes[f].elementos ? tocados(dl.fontes[f], lat, lng) : []).map((e) => (e.p && e.p.atributos) || {});
+    const art = (a) => (a.ART_RPDM ? `Regulamento do PDM, art. ${a.ART_RPDM}` : "");
+    const data = (x) => String(x || "").slice(0, 10);
+    const linhas = [];
+    const qual = t("ORD_QUALIFICACAO");
+    qual.forEach((a) => linhas.push({ tipo: "Qualificação do solo", nome: a.NOME || a.INFOPDM || "", d: art(a) }));
+    if (!qual.length) t("DGT_CRUS").forEach((a) => linhas.push({ tipo: "Qualificação do solo", nome: [a.classe_2021, a.categoria_2021 || a.designacao_no_plano].filter(Boolean).join(" · "),
+      d: a.designacao_no_plano && a.categoria_2021 ? `No plano: ${a.designacao_no_plano}` : "",
+      nota: `Carta CRUS da DGT${a.data_pub_origem ? ", PDM de " + data(a.data_pub_origem) : ""}: pode não refletir a última alteração do PDM. Confirme na câmara.` }));
+    t("ORD_INUNDACOES").forEach((a) => linhas.push({ tipo: "Vulnerabilidade às inundações", nome: a.VULNERABIL || "", d: art(a) }));
+    let planos = 0;
+    [["ORD_PP", "Plano de pormenor"], ["ORD_PU", "Plano de urbanização"]].forEach(([f, tipo]) => t(f).filter((a) => !/revog/i.test(a.ESTADO || "")).forEach((a) => {
+      planos++; linhas.push({ tipo, nome: a.NOME || a.LABEL || "", d: [a.ESTADO, a.PUBLICACAO].filter(Boolean).join(" · ") });
+    }));
+    t("ORD_LOTEAMENTOS").forEach((a) => { planos++; linhas.push({ tipo: "Loteamento", nome: a.NOME || "", d: [a.LOCAL, a.FREGUESIA].filter(Boolean).join(" · ") }); });
+    return { tem: fs.length > 0, planos, linhas: linhas.filter((x) => x.nome) };
   }
 
   async function analisar(lat, lng, concelhoP) {
     const g = ++ger;
     if (marker) marker.setLatLng([lat, lng]); else marker = L.marker([lat, lng], { icon: PIN, keyboard: false }).addTo(map);
-    achados = {}; estado = {}; muni = null; renderRes();
+    achados = {}; estado = {}; muni = null; ordem = null; renderRes();
     const concelho = (await concelhoP) || local.concelho;
     if (g !== ger) return;
     const dl = await dadosLocais(concelho);
@@ -472,6 +503,7 @@ html.embed aside > div:first-child { padding-top: 0; }
       } else r = { m: (await municipios())[norm(concelho)] || null, hits: [], estado: "sem" };
       if (g !== ger) return; muni = r; r.hits.forEach((x) => { if (x.k) achados[x.k] = true; }); renderRes();
     })();
+    if (dl) { ordem = ordenamento(dl, lat, lng); renderRes(); }
     await Promise.all([nac, mun]);
     if (g === ger) atualizarCTA();
   }

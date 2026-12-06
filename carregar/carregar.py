@@ -619,12 +619,12 @@ def carregar(chave, cfg, municipios, cfgs):
         ren = cfg.get("ren")
         nacionais = ([{"fonte": "DGT_REN", "codigo": "REN", "app": "ren", "entidade": cfgs["_ren"][ren],
                        "descricao": "Reserva Ecológica Nacional", "ogc": ["srup_ren_areal", "srup_ren_linear"]}]
-                     if ren else []) + cfgs["_nacionais"]
+                     if ren else []) + cfgs["_nacionais"] + cfg.get("extra", [])
     esperas_dgt = 0
     for f in nacionais:
         meta = {"origem": f.get("origem") or "DGT (SNIT, SRUP)", "descricao": f.get("descricao") or f.get("codigo"),
                 "app": f["app"], "entidade": f["entidade"]}
-        for k in ("dist", "classe"):
+        for k in ("dist", "classe", "ordenamento"):
             if f.get(k):
                 meta[k] = f[k]
         if f.get("tipo") == "ags":
@@ -664,8 +664,6 @@ def carregar(chave, cfg, municipios, cfgs):
 
 
 def main():
-    if sys.argv[1:] == ["explorar"]:  # temporário
-        import runpy; runpy.run_path(str(RAIZ / "carregar" / "explorar.py")); return
     cfgs = json.loads((RAIZ / "carregar" / "fontes.json").read_text())
     municipios = json.loads((RAIZ / "dados" / "municipios.json").read_text())
     escolhidos = sys.argv[1:] or [c for c in cfgs if not c.startswith("_")]
