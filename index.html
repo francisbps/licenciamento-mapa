@@ -5,122 +5,109 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Enquadramento de obras no RJUE: procedimento, condicionantes do local no mapa, entidades, documentos, passos e minutas.">
 <title>Licenciamento PT</title>
+<script src="i18n.js"></script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%231f4e8c'/%3E%3Cpath d='M24 9.5 38.5 22.5H34.5V36.5a2.5 2.5 0 0 1-2.5 2.5H16a2.5 2.5 0 0 1-2.5-2.5V22.5H9.5Z' fill='%23fff'/%3E%3Cpath d='M18.5 29 22.5 33 30 25' fill='none' stroke='%23c2562b' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<meta name="theme-color" content="#1f4e8c">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<meta name="theme-color" content="#16202c">
+<script src="sc-tema.js"></script>
+<link rel="preload" href="letras/public-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="letras/public-sans.css">
+<link rel="stylesheet" href="sc.css">
 <style>
-/* Marca "Licenciamento PT": azul azulejo (marca, ações) + terracota (destaque), sobre fundo cor de cal.
+/* Marca "Licenciamento PT": azul azulejo (marca, ações) + terracota (destaque).
+   Faixa do serviço, barra do site, rodapé, letra e cores neutras vêm da base comum da Ponte Cívica PT (sc.css).
    Cores com significado no resultado: verde = isenta, azul = comunicação prévia, vermelho = licenciamento.
    Convenção dos projetos: vermelho = a construir, amarelo = a demolir. */
 :root {
-  --bg: #f5f3ee;
+  --bg: #f5f6f7;
   --panel: #ffffff;
   --field: #ffffff;
-  --ink: #16202c;
-  --muted: #586374;
-  --line: #dde1e7;
+  --ink: #16202b;
+  --muted: #586474;
+  --line: #dde1e6;
+  --contorno: #8792a0; /* contorno de campos e botões */
   --brand: #1f4e8c;    /* azul azulejo */
   --brand-ink: #173c6c;
-  --brand-soft: #e9f0f9;
+  --brand-soft: #e4ecf6;
   --on-brand: #ffffff;
   --accent: #c2562b;   /* terracota */
   --red: #b3261e;      /* vermelhos: a construir */
   --ochre: #a87a0e;    /* amarelos: a demolir */
   --green: #2e7d5b;
   --blue: #2f6db5;
-  --chip-bg: #eef1f5;
+  --chip-bg: #eef0f3;
   --focus: #2f6db5;
   --shadow: 0 1px 2px rgba(22, 32, 44, .05), 0 4px 16px rgba(22, 32, 44, .05);
   --r: 10px;
-  --f-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
-  --f-body: "Source Sans 3", "Segoe UI", Roboto, sans-serif;
-  --f-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  --f-display: "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --f-body: var(--f-display);
+  --f-mono: var(--f-display); /* uma só letra em todo o site */
+  /* Cor do site para a base comum (sc.css). */
+  --sc-cor: var(--brand); --sc-cor-forte: var(--brand-ink); --sc-cor-suave: var(--brand-soft); --sc-sobre-cor: var(--on-brand); --sc-marca: #f0a47e;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0f141b; --panel: #171e28; --field: #111821; --ink: #e6eaf0; --muted: #9aa6b5; --line: #2a3441;
+    --bg: #10151c; --panel: #18202b; --field: #121922; --ink: #e8ecf2; --muted: #a0abba; --line: #2b3645; --contorno: #6f7b8b;
     --brand: #8db4ea; --brand-ink: #b3cdf2; --brand-soft: #1a2a3f; --on-brand: #0f141b; --accent: #e88a63;
-    --red: #ef7a70; --ochre: #e0b54a; --green: #6cc29a; --blue: #85b4e0; --chip-bg: #212b37; --focus: #85b4e0;
+    --red: #ef7a70; --ochre: #e0b54a; --green: #6cc29a; --blue: #85b4e0; --chip-bg: #232d3a; --focus: #85b4e0;
     --shadow: 0 1px 2px rgba(0, 0, 0, .3);
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #0f141b; --panel: #171e28; --field: #111821; --ink: #e6eaf0; --muted: #9aa6b5; --line: #2a3441;
+  --bg: #10151c; --panel: #18202b; --field: #121922; --ink: #e8ecf2; --muted: #a0abba; --line: #2b3645; --contorno: #6f7b8b;
   --brand: #8db4ea; --brand-ink: #b3cdf2; --brand-soft: #1a2a3f; --on-brand: #0f141b; --accent: #e88a63;
-  --red: #ef7a70; --ochre: #e0b54a; --green: #6cc29a; --blue: #85b4e0; --chip-bg: #212b37; --focus: #85b4e0;
+  --red: #ef7a70; --ochre: #e0b54a; --green: #6cc29a; --blue: #85b4e0; --chip-bg: #232d3a; --focus: #85b4e0;
   --shadow: 0 1px 2px rgba(0, 0, 0, .3);
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
 body {
   margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.5;
-  -webkit-font-smoothing: antialiased;
+  -webkit-font-smoothing: antialiased; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column;
 }
 a { color: var(--brand); }
 
-/* Barra de topo e apresentação */
-.topbar { background: var(--panel); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 20;
-  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-.topbar .in { max-width: 1240px; margin: 0 auto; height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.marca { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); min-width: 0; }
-.marca svg { width: 34px; height: 34px; flex: none; display: block; }
-.marca .nome { font-family: var(--f-display); font-weight: 800; font-size: 1.15rem; letter-spacing: -0.015em; white-space: nowrap; }
-.marca .pt { display: inline-block; margin-left: 5px; padding: 1px 6px 2px; border-radius: 5px; background: var(--accent); color: #fff; font-size: 0.78em; letter-spacing: 0.02em; vertical-align: 2px; }
-/* Menu */
-.menu { display: flex; align-items: center; gap: 4px 6px; flex-wrap: wrap; justify-content: flex-end; }
-.menu a { text-decoration: none; color: var(--ink); font-weight: 600; font-size: 0.92rem; padding: 6px 10px; border-radius: 8px; }
-.menu a:hover { background: var(--chip-bg); }
-.menu a[aria-current="page"] { color: var(--brand); background: var(--brand-soft); }
-.menu .modos { display: inline-flex; gap: 6px; margin-left: 8px; padding-left: 10px; border-left: 1px solid var(--line); }
-.chip { font: inherit; font-size: 0.82rem; font-weight: 600; border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 999px; padding: 4px 11px; cursor: pointer; }
-.chip[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
-.menu-btn { display: none; font: inherit; font-weight: 600; border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 8px; padding: 6px 12px; cursor: pointer; }
-@media (max-width: 900px) {
-  .menu-btn { display: inline-block; }
-  .topbar .in { position: relative; }
-  .menu { display: none; position: absolute; top: 60px; right: 0; left: 0; background: var(--panel); border-bottom: 1px solid var(--line); box-shadow: var(--shadow);
-    flex-direction: column; align-items: stretch; padding: 8px max(16px, env(safe-area-inset-right, 0px)) 12px max(16px, env(safe-area-inset-left, 0px)); }
-  .menu.aberto { display: flex; }
-  .menu a { padding: 10px 8px; }
-  .menu .modos { margin: 6px 0 0; padding: 10px 0 0; border-left: 0; border-top: 1px solid var(--line); }
-}
+/* A faixa do serviço, a barra do site e o rodapé estão em sc.css. */
 /* Modo simples: sem artigos nem referências legais. */
 body[data-modo="simples"] .ref, body[data-modo="simples"] .refs, body[data-modo="simples"] .rel-sec.s-respostas, body[data-modo="simples"] .indice a[data-sec="respostas"] { display: none !important; }
 /* Páginas de texto */
-.texto { max-width: 860px; width: 100%; justify-self: center; }
-.texto h2 { font-family: var(--f-display); margin: 0 0 6px; font-size: 1.35rem; }
+.texto { max-width: 860px; width: 100%; }
+.texto h2 { font-family: var(--f-display); margin: 0 0 6px; font-size: 1.5rem; line-height: 1.2; letter-spacing: -0.01em; }
 .texto h3 { font-family: var(--f-display); font-size: 1.05rem; margin: 22px 0 6px; }
 .texto p, .texto li { max-width: 70ch; }
 .texto ul { padding-left: 20px; display: grid; gap: 6px; }
 body:not([data-vista="ajuda"]) #ajuda, body:not([data-vista="privacidade"]) #privacidade, body:not([data-vista="aviso"]) #aviso { display: none; }
-.rodape .lks { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 0.86rem; }
+/* Ao abrir uma página pelo menu, o navegador desce até à secção; com esta margem fica no topo, sem a barra por cima do título. */
+#biblioteca, #ajuda, #privacidade, #aviso { scroll-margin-top: 200px; }
 .lei { font-family: var(--f-mono); font-size: 0.72rem; color: var(--muted); background: var(--chip-bg); border-radius: 999px; padding: 4px 10px; white-space: nowrap; }
 .lei { display: none; }
 
-.wrap { max-width: 1240px; margin: 0 auto; display: grid; gap: 20px;
-  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
-  padding-top: 28px; padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px)); }
-header.top { display: grid; gap: 10px; max-width: 860px; width: 100%; justify-self: center; }
+.wrap { flex: 1 0 auto; width: 100%; max-width: 1200px; margin: 0 auto; display: grid; gap: 28px; align-content: start;
+  padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px));
+  padding-top: 40px; padding-bottom: 48px; }
+@media (max-width: 640px) { .wrap { gap: 24px; padding-top: 24px; padding-bottom: 32px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); } }
+header.top { display: grid; gap: 8px; width: 100%; }
 body:not([data-vista="obras"]) header.top { display: none; }
-h1 { font-family: var(--f-display); font-weight: 800; font-size: clamp(1.7rem, 3.4vw, 2.5rem); line-height: 1.1; margin: 0; letter-spacing: -0.02em; text-wrap: balance; }
-h1 em { font-style: normal; color: var(--brand); }
+h1 { font-family: var(--f-display); font-weight: 700; font-size: clamp(1.75rem, 1.4rem + 1.5vw, 2.25rem); line-height: 1.15; margin: 0; letter-spacing: -0.02em; text-wrap: balance; }
+h1 em { font-style: normal; color: var(--accent); }
 .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.78rem; color: var(--muted); font-family: var(--f-mono); }
 .legend span::before { content: ""; display: inline-block; width: 18px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 6px; }
 .legend .r::before { background: var(--red); } .legend .y::before { background: var(--ochre); }
-.lede { margin: 0; color: var(--muted); max-width: 65ch; font-size: 1.05rem; text-wrap: pretty; }
-.passos4 { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 8px; }
-.passos4 li { display: inline-flex; align-items: center; gap: 7px; font-size: 0.86rem; font-weight: 600; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px 4px 4px; }
-.passos4 li b { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--brand-soft); color: var(--brand); font-family: var(--f-mono); font-size: 0.75rem; }
-.passos4 li.fim4 { background: var(--brand); border-color: var(--brand); color: var(--on-brand); padding-left: 12px; }
+.lede { margin: 4px 0 0; color: var(--muted); max-width: 760px; font-size: 1.125rem; text-wrap: pretty; }
+@media (max-width: 640px) { .lede { font-size: 1rem; } }
+.passos4 { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.passos4 li { display: inline-flex; align-items: center; gap: 8px; font-size: 0.875rem; line-height: 20px; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px 6px 6px; }
+.passos4 li b { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--brand-soft); color: var(--brand); font-size: 0.8125rem; }
+.passos4 li.fim4 { background: var(--brand); border-color: var(--brand); color: var(--on-brand); font-weight: 600; padding: 7px 14px; }
 
 .grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-items: start; }
 body:not([data-vista="resumo"]) #resultado, body:not([data-vista="form"]) #questionario,
 body:not([data-vista="obras"]) #obras, body:not([data-vista="biblioteca"]) #biblioteca { display: none; }
-#obras, #biblioteca { max-width: 860px; width: 100%; justify-self: center; }
+#obras, #biblioteca { width: 100%; }
 .obras-hd { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 14px; }
-.obras-hd h2, #biblioteca h2 { margin: 0; font-family: var(--f-display); font-size: 1.35rem; }
+.obras-hd h2, #biblioteca h2 { margin: 0; font-family: var(--f-display); font-size: 1.5rem; line-height: 1.2; letter-spacing: -0.01em; }
+@media (max-width: 640px) { .obras-hd h2, #biblioteca h2, .texto h2 { font-size: 1.375rem; } .obras-acoes { width: 100%; } .obras-acoes .btn { flex: 1 1 100%; } }
 .obras-acoes { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 .obras-acoes label.btn { cursor: pointer; }
 .olist { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 10px; }
@@ -131,11 +118,13 @@ body:not([data-vista="obras"]) #obras, body:not([data-vista="biblioteca"]) #bibl
 .olist .ot button.lk:hover { color: var(--brand); text-decoration: underline; }
 .olist .os { font-size: 0.86rem; color: var(--muted); }
 .olist .oa { display: flex; flex-wrap: wrap; gap: 6px; }
-.olist .oa .btn { font-size: 0.84rem; padding: 5px 10px; }
+.olist .oa .btn { font-size: 0.875rem; padding: 6px 12px; min-height: 40px; }
 .olist .proc-tag { font-size: 0.78rem; font-weight: 700; border-radius: 999px; padding: 2px 10px; color: var(--v); background: color-mix(in srgb, var(--v) 12%, var(--panel)); white-space: nowrap; }
-.vazio { border: 1px dashed var(--line); border-radius: var(--r); padding: 18px; display: grid; gap: 10px; justify-items: start; margin-bottom: 14px; }
+.vazio { border: 1px dashed var(--contorno); border-radius: var(--r); background: var(--bg); padding: 24px; display: grid; gap: 6px; justify-items: start; margin-bottom: 16px; }
+.vazio .btn { margin-top: 8px; }
+@media (max-width: 640px) { .vazio { padding: 16px; } }
 .vazio p { margin: 0; }
-.inicio-bib { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; margin-top: 4px; }
+.inicio-bib { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin: 0 0 16px; }
 details.req { border-top: 1px solid var(--line); padding-top: 14px; }
 details.req > summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 details.req > summary::-webkit-details-marker { display: none; }
@@ -151,7 +140,7 @@ details.req > fieldset { margin-top: 12px; }
 .rel-dados dd { margin: 0; }
 .indice { display: flex; flex-wrap: wrap; gap: 6px; margin: 20px 0 6px; }
 .indice a { font-size: 0.85rem; font-weight: 600; text-decoration: none; color: var(--brand); background: var(--brand-soft); border-radius: 999px; padding: 4px 12px; }
-.rel-sec { margin-top: 28px; scroll-margin-top: 76px; }
+.rel-sec { margin-top: 28px; scroll-margin-top: 84px; }
 .rel-sec > h3 { font-family: var(--f-display); font-size: 1.15rem; margin: 0 0 10px; padding-bottom: 6px; border-bottom: 2px solid var(--line); }
 .naover { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
 .resp { display: grid; grid-template-columns: minmax(0, 1fr) max-content; gap: 4px 14px; font-size: 0.88rem; margin: 0; }
@@ -164,7 +153,8 @@ details.req > fieldset { margin-top: 12px; }
 @media print {
   @page { margin: 16mm 14mm; }
   body { background: #fff !important; }
-  .topbar, .noprint, #ajuda, #privacidade, #aviso, .toast, #questionario, #obras, #biblioteca, header.top, .rel-sec.s-minutas, .rodape .legend { display: none !important; }
+  .noprint, #ajuda, #privacidade, #aviso, .toast, #questionario, #obras, #biblioteca, header.top, .rel-sec.s-minutas, .sc-rodape .legend { display: none !important; }
+  body { display: block; min-height: 0; }
   .wrap { padding: 0 !important; max-width: none; }
   .panel { border: 0 !important; box-shadow: none !important; padding: 0 !important; }
   .rel-sec { break-inside: auto; } .rel-sec > h3 { break-after: avoid; }
@@ -172,28 +162,31 @@ details.req > fieldset { margin-top: 12px; }
   a { color: inherit; text-decoration: none; }
   .docs input[type=checkbox] { accent-color: #555; }
 }
-#questionario { max-width: 860px; width: 100%; justify-self: center; }
+#questionario { max-width: 860px; width: 100%; }
 .resbar { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; margin-bottom: 18px; }
 .fim { display: flex; justify-content: flex-end; padding-top: 16px; border-top: 1px solid var(--line); }
-.btn.grande { font-size: 1.02rem; padding: 12px 22px; min-height: 48px; }
+.btn.grande { padding: 8px 20px; min-height: 48px; }
+.obras-acoes .btn.grande { padding: 8px 18px; min-height: 44px; }
 p.sub { font-family: var(--f-display); font-weight: 700; font-size: 0.9rem; margin: 6px 0 4px; }
 .cond-item { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 0.92rem; }
 .cond-item span.note { grid-column: 1 / -1; }
 .condres { background: var(--bg); border: 1px solid var(--line); border-radius: var(--r); padding: 12px 14px; }
-.qsel { font: inherit; padding: 9px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--field, var(--panel)); color: var(--ink); max-width: 100%; }
+.qsel { font: inherit; padding: 9px 10px; min-height: 44px; border: 1px solid var(--contorno); border-radius: 8px; background: var(--field, var(--panel)); color: var(--ink); max-width: 100%; }
 @media (max-width: 900px) { .grid { grid-template-columns: minmax(0, 1fr); } }
 details.mais summary, details.regra summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
 details.regra { border-bottom: 1px solid var(--line); padding-bottom: 6px; }
 .rg { padding: 6px 0 6px 12px; border-left: 2px solid var(--brand-soft); margin: 4px 0; }
 .rg p { margin: 0; }
 ul.regs { margin: 0 0 12px; padding-left: 18px; }
+.so-en { display: none; }
+html[lang="en"] .so-en { display: block; }
 .mapa iframe { width: 100%; height: 560px; border: 1px solid var(--line); border-radius: 6px; display: block; background: var(--bg); }
 .mapa p { margin: 4px 0 0; text-align: right; }
 @media (max-width: 760px) { .mapa iframe { height: 720px; } }
-.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 24px; min-width: 0; box-shadow: var(--shadow); }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 24px; min-width: 0; }
 @media (max-width: 560px) { .panel { padding: 16px; border-radius: 12px; } }
 h2 { font-family: var(--f-display); font-size: 1.1rem; font-weight: 700; margin: 0 0 4px; }
-.eyebrow { font-family: var(--f-mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.eyebrow { font-size: 0.8125rem; line-height: 20px; font-weight: 600; letter-spacing: 0.01em; color: var(--brand); }
 form { display: grid; gap: 30px; }
 fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 14px; min-width: 0; }
 legend.sec { display: flex; align-items: center; gap: 10px; font-family: var(--f-display); font-weight: 700; font-size: 1.12rem; padding: 0 0 10px; border-bottom: 1px solid var(--line); width: 100%; margin-bottom: 6px; }
@@ -203,10 +196,10 @@ label.f { display: grid; gap: 5px; font-size: 0.88rem; font-weight: 600; }
 @media (max-width: 420px) { .row2 { grid-template-columns: 1fr; } }
 input[type=text], select, textarea {
   font: inherit; font-weight: 400; font-size: 0.97rem; color: var(--ink); background: var(--field);
-  border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; width: 100%; min-width: 0; min-height: 42px;
+  border: 1px solid var(--contorno); border-radius: 8px; padding: 10px 12px; width: 100%; min-width: 0; min-height: 44px;
   transition: border-color .12s, box-shadow .12s;
 }
-input[type=text]:hover, select:hover, textarea:hover, .qsel:hover { border-color: color-mix(in srgb, var(--brand) 45%, var(--line)); }
+input[type=text]:hover, select:hover, textarea:hover, .qsel:hover { border-color: var(--brand); }
 input[type=text]:focus, select:focus, textarea:focus, .qsel:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 22%, transparent); }
 ::placeholder { color: color-mix(in srgb, var(--muted) 75%, transparent); }
 textarea { resize: vertical; min-height: 72px; }
@@ -227,15 +220,15 @@ textarea { resize: vertical; min-height: 72px; }
 .sample[hidden] { display: none; }
 .sample { font-size: 0.86rem; color: var(--brand-ink); background: var(--brand-soft); padding: 8px 8px 8px 14px; border-radius: var(--r); display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
 button { font: inherit; cursor: pointer; }
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 36px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 8px; padding: 6px 14px; font-size: 0.88rem; font-weight: 600; transition: background .12s, border-color .12s, color .12s; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; border: 1px solid var(--contorno); background: var(--panel); color: var(--ink); border-radius: 8px; padding: 8px 16px; font-size: 0.9375rem; line-height: 1.25; font-weight: 600; text-decoration: none; transition: background .12s, border-color .12s, color .12s; }
 .btn:hover { border-color: var(--brand); color: var(--brand); }
 .btn.primary { background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
 .btn.primary:hover { background: var(--brand-ink); border-color: var(--brand-ink); color: var(--on-brand); }
-#btnMapa { min-height: 42px; padding-inline: 18px; }
+#btnMapa { padding-inline: 18px; }
 
 /* Resultado */
 .verdict { display: grid; gap: 10px; border: 1px solid color-mix(in srgb, var(--v, var(--blue)) 30%, var(--line)); border-left: 6px solid var(--v, var(--blue)); background: color-mix(in srgb, var(--v, var(--blue)) 7%, var(--panel)); border-radius: var(--r); padding: 16px 18px; margin-top: 6px; }
-.verdict .proc { font-family: var(--f-display); font-weight: 800; font-size: clamp(1.45rem, 2.8vw, 2rem); margin: 0; line-height: 1.15; text-wrap: balance; color: var(--v, var(--ink)); }
+.verdict .proc { font-family: var(--f-display); font-weight: 700; font-size: clamp(1.45rem, 2.8vw, 2rem); margin: 0; line-height: 1.15; text-wrap: balance; color: var(--v, var(--ink)); }
 .verdict p { margin: 0; max-width: 70ch; }
 .refs { display: flex; flex-wrap: wrap; gap: 6px; }
 .ref { font-family: var(--f-mono); font-size: 0.78rem; background: var(--chip-bg); padding: 2px 8px; border-radius: 5px; }
@@ -281,9 +274,7 @@ pre.doc mark { background: transparent; color: var(--red); font-weight: 600; }
 .links a b { display: block; font-size: 0.93rem; color: var(--brand); }
 .links a span { color: var(--muted); font-size: 0.82rem; }
 .foot { font-size: 0.82rem; color: var(--muted); max-width: 90ch; }
-.rodape { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: start; border-top: 1px solid var(--line); padding-top: 18px; }
-.rodape svg { width: 28px; height: 28px; opacity: .85; }
-.rodape .foot { margin: 0; }
+.sc-rodape-fim .legend { margin-top: 12px; }
 .team { display: grid; gap: 0; }
 .team h3 { font-family: var(--f-mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 16px 0 4px; font-weight: 500; }
 .team .m { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
@@ -316,7 +307,7 @@ details.gd summary .count { font-family: var(--f-mono); font-weight: 400; color:
 .ac { display: grid; gap: 5px; }
 .acbox { position: relative; }
 .ac > label.f { display: block; }
-#morada { scroll-margin-top: 76px; }
+#morada { scroll-margin-top: 84px; }
 .ac .note { font-size: 0.82rem; }
 .sug { position: absolute; z-index: 30; top: calc(100% + 4px); left: 0; right: 0; margin: 0; padding: 4px; list-style: none; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); box-shadow: 0 10px 30px rgba(22, 32, 44, .16); max-height: 320px; overflow-y: auto; }
 .sug li { display: grid; gap: 1px; padding: 8px 10px; border-radius: 7px; cursor: pointer; }
@@ -335,20 +326,34 @@ details.gd summary .count { font-family: var(--f-mono); font-weight: 400; color:
 </head>
 <body>
 
-<div class="topbar"><div class="in">
-  <a class="marca" href="./" aria-label="Licenciamento PT, início"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#1f4e8c"/><path d="M24 9.5 38.5 22.5H34.5V36.5a2.5 2.5 0 0 1-2.5 2.5H16a2.5 2.5 0 0 1-2.5-2.5V22.5H9.5Z" fill="#fff"/><path d="M18.5 29 22.5 33 30 25" fill="none" stroke="#c2562b" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="nome">Licenciamento<span class="pt">PT</span></span></a>
-  <button class="menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="menu"><span aria-hidden="true">☰</span> Menu</button>
-  <nav class="menu" id="menu" aria-label="Menu principal">
-    <a href="./" data-ir="" data-v="obras">As minhas obras</a>
-    <a href="#biblioteca" data-ir="biblioteca" data-v="biblioteca">Biblioteca</a>
-    <a href="#ajuda" data-ir="ajuda" data-v="ajuda">Ajuda</a>
-    <a href="#privacidade" data-ir="privacidade" data-v="privacidade">Privacidade</a>
-    <span class="modos">
-      <button type="button" id="btnModo" class="chip" title="Mostrar ou esconder artigos e referências legais">Modo técnico</button>
-      <button type="button" id="btnTema" class="chip" title="Mudar entre claro e escuro">Escuro</button>
-    </span>
+<!-- Base comum da Ponte Cívica PT (sc.css): faixa do serviço e barra do site. -->
+<div class="sc-faixa"><div class="sc-in">
+  <a class="sc-faixa-nome" href="https://pontecivicapt.com/" data-noi18n><img class="sc-faixa-logo" src="ponte-civica.png?v=202612062235" width="24" height="24" alt="">Ponte Cívica PT</a>
+  <nav class="sc-faixa-sites" aria-label="Sites da Ponte Cívica PT">
+    <a href="https://vozcidadapt.com/" data-noi18n><img class="sc-faixa-ico" src="icones/voz-cidada.svg" width="18" height="18" alt="">Voz Cidadã<span class="sc-pt"> PT</span></a>
+    <a href="https://concursospt.com/" data-noi18n><img class="sc-faixa-ico" src="icones/concursos.png" width="18" height="18" alt="">Concursos<span class="sc-pt"> PT</span></a>
+    <a href="./" aria-current="page" data-noi18n><img class="sc-faixa-ico" src="icones/licenciamento.svg" width="18" height="18" alt="">Licenciamento<span class="sc-pt"> PT</span></a>
   </nav>
 </div></div>
+<header class="sc-barra"><div class="sc-in">
+  <a class="sc-logo" href="./" aria-label="Licenciamento PT, início"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#1f4e8c"/><path d="M24 9.5 38.5 22.5H34.5V36.5a2.5 2.5 0 0 1-2.5 2.5H16a2.5 2.5 0 0 1-2.5-2.5V22.5H9.5Z" fill="#fff"/><path d="M18.5 29 22.5 33 30 25" fill="none" stroke="#c2562b" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sc-nome" data-noi18n>Licenciamento PT</span></a>
+  <button class="sc-menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="menu"><span class="sc-abrir">Menu</span><span class="sc-fechar">Fechar</span></button>
+  <div class="sc-menu" id="menu">
+    <nav class="sc-nav" aria-label="Menu principal">
+      <a href="./" data-ir="" data-v="obras">As minhas obras</a>
+      <a href="#biblioteca" data-ir="biblioteca" data-v="biblioteca">Biblioteca</a>
+    </nav>
+    <div class="sc-util">
+      <a href="#ajuda" data-ir="ajuda" data-v="ajuda">Ajuda</a>
+      <a href="mailto:contacto@licenciamentopt.com">Fale connosco</a>
+      <span class="sc-chips">
+        <button type="button" id="btnModo" class="sc-chip" title="Mostrar ou esconder artigos e referências legais">Modo técnico</button>
+        <button type="button" id="btnTema" class="sc-chip sc-tema" title="Mudar entre claro e escuro">Escuro</button>
+        <button type="button" id="btnLang" class="sc-chip" title="Mudar de língua" data-noi18n>EN</button>
+      </span>
+    </div>
+  </div>
+</div></header>
 <div class="wrap">
   <header class="top">
     <div class="eyebrow">RJUE · DL 555/99 na redação do DL 108/2026 (em vigor desde 1 de outubro de 2026)</div>
@@ -422,7 +427,6 @@ details.gd summary .count { font-family: var(--f-mono); font-weight: 400; color:
         <li><b>Mapa:</b> as imagens do mapa vêm do OpenStreetMap e da Esri (satélite). As camadas oficiais vêm da Direção-Geral do Território, do ICNF, da APA e do Património Cultural. Estes serviços recebem a zona do mapa que está a ver.</li>
         <li><b>Intermediário:</b> alguns pedidos aos serviços oficiais passam por uma função nossa no Supabase, só para contornar limites técnicos do navegador. Não guarda os pedidos.</li>
         <li><b>Alojamento:</b> o site está no GitHub Pages, que pode registar o endereço IP de quem visita, como qualquer servidor web.</li>
-        <li><b>Tipos de letra:</b> vêm do Google Fonts.</li>
       </ul>
       <p>Nenhum destes pedidos inclui o nome, o NIF ou os outros dados do requerente.</p>
       <h3>Contacto</h3>
@@ -541,8 +545,43 @@ details.gd summary .count { font-family: var(--f-mono); font-weight: 400; color:
     </section>
   </div>
 
-  <div class="rodape"><svg class="lg" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#1f4e8c"/><path d="M24 9.5 38.5 22.5H34.5V36.5a2.5 2.5 0 0 1-2.5 2.5H16a2.5 2.5 0 0 1-2.5-2.5V22.5H9.5Z" fill="#fff"/><path d="M18.5 29 22.5 33 30 25" fill="none" stroke="#c2562b" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg><div style="display:grid;gap:10px"><p class="foot">Ferramenta de apoio, não é parecer jurídico. A decisão final é da câmara municipal, e os regulamentos municipais (RMUE) podem acrescentar regras, como a definição de obras de escassa relevância ou os elementos a entregar. Base: RJUE na redação do DL 108/2026, com a Declaração de Retificação 29-A/2026 e o DL 155-B/2026, aplicável aos processos iniciados desde 1 de outubro de 2026 e aos que nessa data ainda estavam em saneamento. A portaria dos elementos instrutórios ainda não está confirmada nesta app. Confirme sempre a redação em vigor no Diário da República antes de submeter.</p><div class="lks"><a href="#ajuda" data-ir="ajuda">Ajuda</a><a href="#privacidade" data-ir="privacidade">Privacidade</a><a href="#aviso" data-ir="aviso">Aviso legal</a><a href="mailto:contacto@licenciamentopt.com">contacto@licenciamentopt.com</a></div><div class="legend" title="Convenção das peças desenhadas"><span class="r">a construir</span><span class="y">a demolir</span></div></div></div>
 </div>
+<!-- Base comum da Ponte Cívica PT (sc.css): rodapé. -->
+<footer class="sc-rodape">
+  <div class="sc-in sc-rodape-cols">
+    <section aria-labelledby="rodDados">
+      <h2 id="rodDados">De onde vêm os dados</h2>
+      <ul>
+        <li>Direção-Geral do Território</li>
+        <li>ICNF e APA</li>
+        <li>Património Cultural</li>
+        <li>OpenStreetMap (mapa de base)</li>
+      </ul>
+    </section>
+    <section aria-labelledby="rodSite">
+      <h2 id="rodSite">Este site</h2>
+      <ul class="sc-lks">
+        <li><a href="#ajuda" data-ir="ajuda">Ajuda</a></li>
+        <li><a href="mailto:contacto@licenciamentopt.com">Fale connosco</a></li>
+        <li><a href="#privacidade" data-ir="privacidade">Privacidade</a></li>
+        <li><a href="#aviso" data-ir="aviso">Aviso legal</a></li>
+      </ul>
+    </section>
+    <section aria-labelledby="rodServico">
+      <h2 id="rodServico" data-noi18n>Ponte Cívica PT</h2>
+      <p>Ferramentas gratuitas e independentes, sem publicidade.</p>
+      <ul class="sc-sites">
+        <li><a href="https://vozcidadapt.com/" data-noi18n>Voz Cidadã PT</a><span>Petições, consultas e direitos de participação</span></li>
+        <li><a href="https://concursospt.com/" data-noi18n>Concursos PT</a><span>Concursos públicos, emprego e apoios</span></li>
+        <li><a href="./" data-noi18n>Licenciamento PT</a><span>O que a sua obra precisa para ser licenciada</span></li>
+      </ul>
+    </section>
+  </div>
+  <div class="sc-in sc-rodape-fim">
+    <p class="foot">O Licenciamento PT é uma ferramenta de apoio gratuita e não é um serviço oficial do Estado. Não é parecer jurídico nem técnico. A decisão final é da câmara municipal, e os regulamentos municipais (RMUE) podem acrescentar regras, como a definição de obras de escassa relevância ou os elementos a entregar. Base: RJUE na redação do DL 108/2026, com a Declaração de Retificação 29-A/2026 e o DL 155-B/2026, aplicável aos processos iniciados desde 1 de outubro de 2026 e aos que nessa data ainda estavam em saneamento. A portaria dos elementos instrutórios ainda não está confirmada nesta app. Confirme sempre a redação em vigor no Diário da República antes de submeter.</p>
+    <div class="legend" title="Convenção das peças desenhadas"><span class="r">a construir</span><span class="y">a demolir</span></div>
+  </div>
+</footer>
 <div class="toast" id="toast" hidden></div>
 
 <script src="regras.js"></script>
@@ -696,6 +735,8 @@ details.gd summary .count { font-family: var(--f-mono); font-weight: 400; color:
   // Menu (no telemóvel abre por baixo da barra) e modos guardados neste navegador.
   const PREF = "licenciamento-pt-pref";
   const pref = (() => { try { return JSON.parse(localStorage.getItem(PREF) || "{}"); } catch (e) { return {}; } })();
+  // O tema passou para sc-tema.js (igual nos três sites) e a língua para o campo "lingua" (i18n.js).
+  delete pref.tema; delete pref.lang;
   const guardarPref = () => { try { localStorage.setItem(PREF, JSON.stringify(pref)); } catch (e) {} };
   function fecharMenu() { $("menu").classList.remove("aberto"); $("menuBtn").setAttribute("aria-expanded", "false"); }
   $("menuBtn").addEventListener("click", () => { const a = $("menu").classList.toggle("aberto"); $("menuBtn").setAttribute("aria-expanded", String(a)); });
@@ -705,13 +746,13 @@ details.gd summary .count { font-family: var(--f-mono); font-weight: 400; color:
     $("btnModo").textContent = tec ? "Modo técnico" : "Modo simples";
   }
   $("btnModo").addEventListener("click", () => { pref.modo = pref.modo === "simples" ? "tecnico" : "simples"; guardarPref(); aplicarModo(); toast(pref.modo === "simples" ? "Modo simples: sem artigos nem referências legais." : "Modo técnico: com artigos e referências legais."); });
-  function temaAtual() { return pref.tema || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); }
-  function aplicarTema() {
-    if (pref.tema) document.documentElement.dataset.theme = pref.tema; else delete document.documentElement.dataset.theme;
-    $("btnTema").textContent = temaAtual() === "dark" ? "Claro" : "Escuro";
-  }
-  $("btnTema").addEventListener("click", () => { pref.tema = temaAtual() === "dark" ? "light" : "dark"; guardarPref(); aplicarTema(); });
-  aplicarModo(); aplicarTema();
+  // Língua: o botão mostra a outra língua (EN no site em português, PT no site em inglês).
+  const LANG = (window.I18N && I18N.lang) || "pt";
+  $("btnLang").textContent = LANG === "en" ? "PT" : "EN";
+  $("btnLang").setAttribute("aria-label", LANG === "en" ? "Ver em português" : "View in English");
+  $("btnLang").title = LANG === "en" ? "Ver em português" : "View in English";
+  $("btnLang").addEventListener("click", () => { if (window.I18N) I18N.mudar(LANG === "en" ? "pt" : "en"); });
+  aplicarModo();
   window.addEventListener("hashchange", aplicarVista);
   window.addEventListener("popstate", aplicarVista);
   document.addEventListener("click", (e) => { const b = e.target.closest("[data-ir]"); if (b) { e.preventDefault(); ir(b.dataset.ir); } });
@@ -725,7 +766,7 @@ details.gd summary .count { font-family: var(--f-mono); font-weight: 400; color:
 
   // ---------- As minhas obras ----------
   function tituloObra(o) { return (o.nomeObra || "").trim() || [o.morada, o.fracao].filter(Boolean).join(", ") || "Obra sem morada"; }
-  const dataPT = (t) => t ? new Date(t).toLocaleDateString("pt-PT", { day: "numeric", month: "short", year: "numeric" }) : "";
+  const dataPT = (t) => t ? new Date(t).toLocaleDateString(window.I18N && I18N.lang === "en" ? "en-GB" : "pt-PT", { day: "numeric", month: "short", year: "numeric" }) : "";
   function abrirObra(id, destino) {
     if (!LOJA.obras[id]) return;
     LOJA.atual = id; guardarLoja();
@@ -1227,9 +1268,10 @@ details.gd summary .count { font-family: var(--f-mono); font-weight: 400; color:
     const links = [m && m.condicionantes && `<a href="${esc(m.condicionantes)}" target="_blank" rel="noopener">Planta de condicionantes do PDM</a>`, m && m.geoportal && `<a href="${esc(m.geoportal)}" target="_blank" rel="noopener">Geoportal da câmara</a>`, `<a href="https://snit-mais.dgterritorio.gov.pt/portalsnit/" target="_blank" rel="noopener">PDM no SNIT (DGT)</a>`].filter(Boolean);
     let h = `<div class="card" style="margin-bottom:14px"><div class="hd"><b>Câmara Municipal de ${esc(m ? m.nome : conc)}</b>${m && m.pdm ? `<span class="note">${esc(m.pdm)}</span>` : ""}</div><p class="note">${links.join(" · ")}</p></div>`;
     if (!g) return h + `<p class="note">Ainda não recolhemos as regras do regulamento municipal deste concelho. Antes do projeto, confirme no Regulamento Municipal de Urbanização e Edificação e, se o imóvel estiver num centro histórico, no respetivo plano ou regulamento: caixilharia (material e cor), ar condicionado e outros equipamentos na fachada, painéis solares, cores e revestimentos, coberturas, estores, marquises e estendais, muros, estacionamento e taxas.</p>`;
-    if (g.regulamentos.length) h += `<p class="sec" style="margin:0 0 6px">Regulamentos</p><ul class="regs">${g.regulamentos.map((r) => `<li>${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.nome)}</a>` : esc(r.nome)}${r.ref ? ` <span class="note">(${esc(r.ref)})</span>` : ""}</li>`).join("")}</ul>`;
+    if (g.regulamentos.length) h += `<p class="sec" style="margin:0 0 6px">Regulamentos</p><ul class="regs" data-noi18n>${g.regulamentos.map((r) => `<li>${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.nome)}</a>` : esc(r.nome)}${r.ref ? ` <span class="note">(${esc(r.ref)})</span>` : ""}</li>`).join("")}</ul>`;
     const temas = Object.keys(TEMA_NOME).filter((t) => g.regras.some((r) => r.tema === t));
-    h += temas.length ? temas.map((t) => `<details class="regra" open><summary>${esc(TEMA_NOME[t])}</summary>${g.regras.filter((r) => r.tema === t).map((r) => `<div class="rg"><p>${esc(r.regra)}</p><p class="note">${[r.zona && "Onde: " + esc(r.zona), r.artigo && (r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.artigo)}</a>` : esc(r.artigo))].filter(Boolean).join(" · ")}</p></div>`).join("")}</details>`).join("")
+    if (temas.length) h += `<p class="note so-en">The council rules below are quoted in Portuguese, as published in each municipal regulation.</p>`;
+    h += temas.length ? temas.map((t) => `<details class="regra" open><summary>${esc(TEMA_NOME[t])}</summary>${g.regras.filter((r) => r.tema === t).map((r) => `<div class="rg" data-noi18n><p>${esc(r.regra)}</p><p class="note">${[r.zona && "Onde: " + esc(r.zona), r.artigo && (r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.artigo)}</a>` : esc(r.artigo))].filter(Boolean).join(" · ")}</p></div>`).join("")}</details>`).join("")
       : `<p class="note">Temos os regulamentos, mas ainda não extraímos as regras: consulte-os nos links acima.</p>`;
     return h + `<p class="note" style="margin-top:12px">Regras lidas nos regulamentos publicados. Confirme sempre a versão em vigor e a zona do imóvel; a câmara pode ter alterado o regulamento.</p>`;
   }
@@ -1572,7 +1614,7 @@ details.gd summary .count { font-family: var(--f-mono); font-weight: 400; color:
     const r = decide(state);
     const P = PROC[r.p];
     $("relTitulo").textContent = tituloObra(state);
-    const hoje = new Date().toLocaleDateString("pt-PT", { day: "numeric", month: "long", year: "numeric" });
+    const hoje = new Date().toLocaleDateString(window.I18N && I18N.lang === "en" ? "en-GB" : "pt-PT", { day: "numeric", month: "long", year: "numeric" });
     const dados = [["Tipo de obra", nomeDe(TIPOS, state.tipoSel) || "por escolher"], ["Descrição", state.descricao], ["Morada", [state.morada, state.fracao, state.codPostal].filter(Boolean).join(", ")],
       ["Freguesia", state.freguesia], ["Concelho", state.concelho], ["Artigo matricial", state.artigo], ["Descrição predial", state.descPredial],
       ["Requerente", state.nome], ["Técnico", [state.tecnico, state.ordem].filter(Boolean).join(", ")], ["Data do relatório", hoje]].filter(([, x]) => x);

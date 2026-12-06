@@ -4,22 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mapa de Condicionantes</title>
+<script src="../i18n.js"></script>
+<script src="../sc-tema.js"></script>
 <meta name="description" content="Escreva a morada e veja as servidões e restrições de utilidade pública que se aplicam ao local: REN, RAN, domínio hídrico, património classificado, áreas protegidas, Rede Natura 2000 e outras.">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../vendor/leaflet/leaflet.css">
+<link rel="preload" href="../letras/public-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../letras/public-sans.css">
 <style>
 /* Layout: painel lateral (pesquisa, resultado, camadas) + mapa; em telemóvel o painel fica por baixo do mapa. Mesmas cores da app Licenciamento de Obras. */
 :root {
-  --bg: #f3f4f1; --panel: #ffffff; --ink: #1d2422; --muted: #5c6764; --line: #d6dbd7;
-  --red: #b3261e; --ochre: #b98a12; --green: #2f6b4f; --blue: #2c5b86; --chip: #eceee9;
-  --f-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
-  --f-body: "Source Sans 3", "Segoe UI", Roboto, sans-serif;
-  --f-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  --bg: #f5f6f7; --panel: #ffffff; --ink: #16202b; --muted: #586474; --line: #dde1e6;
+  --red: #b3261e; --ochre: #b98a12; --green: #2f6b4f; --blue: #2c5b86; --chip: #eef0f3;
+  --f-display: "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --f-body: var(--f-display);
+  --f-mono: var(--f-display); /* uma só letra, como no resto do site */
 }
+/* Tema escuro: pelo aparelho ou pela escolha feita no botão do site (sc-tema.js põe data-theme em <html>). */
 @media (prefers-color-scheme: dark) {
-  :root { --bg: #151a19; --panel: #1d2423; --ink: #e7ebe8; --muted: #9aa5a1; --line: #323b39; --red: #ef7a70; --ochre: #e0b54a; --green: #6cc29a; --blue: #85b4e0; --chip: #263030; color-scheme: dark; }
+  :root:not([data-theme="light"]) { --bg: #10151c; --panel: #18202b; --ink: #e8ecf2; --muted: #a0abba; --line: #2b3645; --red: #ef7a70; --ochre: #e0b54a; --green: #6cc29a; --blue: #85b4e0; --chip: #232d3a; color-scheme: dark; }
 }
+:root[data-theme="dark"] { --bg: #10151c; --panel: #18202b; --ink: #e8ecf2; --muted: #a0abba; --line: #2b3645; --red: #ef7a70; --ochre: #e0b54a; --green: #6cc29a; --blue: #85b4e0; --chip: #232d3a; color-scheme: dark; }
 * { box-sizing: border-box; }
 html, body { height: 100%; margin: 0; }
 body { background: var(--bg); color: var(--ink); font: 15px/1.5 var(--f-body); display: grid; grid-template-columns: minmax(320px, 400px) 1fr; }
@@ -30,7 +34,7 @@ aside { background: var(--panel); border-right: 1px solid var(--line); overflow-
   #map { grid-row: 1; height: 55vh; }
   aside { grid-row: 2; border-right: 0; border-top: 1px solid var(--line); padding-right: max(16px, env(safe-area-inset-right)); }
 }
-h1 { font-family: var(--f-display); font-weight: 800; font-size: 1.5rem; margin: 0; letter-spacing: -0.01em; }
+h1 { font-family: var(--f-display); font-weight: 700; font-size: 1.5rem; margin: 0; letter-spacing: -0.01em; }
 h2 { font-family: var(--f-display); font-weight: 600; font-size: 1rem; margin: 0 0 6px; }
 .eyebrow { font-family: var(--f-mono); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 p { margin: 0; }
@@ -106,7 +110,7 @@ html.embed aside > div:first-child { padding-top: 0; }
 </aside>
 <div id="map" role="application" aria-label="Mapa"></div>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="../vendor/leaflet/leaflet.js"></script>
 <script>
 (function () {
   const APP_URL = "../";
@@ -178,7 +182,7 @@ html.embed aside > div:first-child { padding-top: 0; }
   L.control.layers({ "Mapa": osm, "Satélite": sat }, null, { position: "topright" }).addTo(map);
 
   // Muitos serviços oficiais não deixam o browser ler as respostas (CORS): o pedir() passa então pelo intermediário.
-  const PROXY = "https://mlsrswxtvyzoqqkozhka.supabase.co/functions/v1/mapa-proxy";
+  const PROXY = "https://ksksuslqtbwnriqetkfy.supabase.co/functions/v1/mapa-proxy";
   const viaProxy = {};
   ["servicos.dgterritorio.pt", "websig.cm-lisboa.pt", "si.icnf.pt"].forEach((h) => (viaProxy[h] = true));
   // A DGT deixa de responder (503) com muitos pedidos ao mesmo tempo: no máximo 4 em curso por servidor.
