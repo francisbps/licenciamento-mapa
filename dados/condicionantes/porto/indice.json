@@ -1,6 +1,6 @@
 {
  "concelho": "porto",
- "gerado": "2026-12-07T02:09:25+00:00",
+ "gerado": "2026-12-07T12:31:13+00:00",
  "fontes": {
   "DGT_REN": {
    "origem": "DGT (SNIT, SRUP)",
@@ -10,7 +10,7 @@
    "ficheiro": "DGT_REN.geojson",
    "ok": true,
    "elementos": 10,
-   "atualizado": "2026-12-07T01:22:49+00:00",
+   "atualizado": "2026-12-07T11:43:31+00:00",
    "erro": null,
    "ladrilhos": null
   },
@@ -22,7 +22,7 @@
    "ficheiro": "PC_CLASSIFICADO.geojson",
    "ok": true,
    "elementos": 252,
-   "atualizado": "2026-12-07T01:22:52+00:00",
+   "atualizado": "2026-12-07T11:43:34+00:00",
    "erro": null,
    "ladrilhos": null
   },
@@ -34,7 +34,7 @@
    "ficheiro": "PC_RESTRICOES.geojson",
    "ok": true,
    "elementos": 35,
-   "atualizado": "2026-12-07T01:22:53+00:00",
+   "atualizado": "2026-12-07T11:43:35+00:00",
    "erro": null,
    "ladrilhos": null
   },
@@ -47,7 +47,7 @@
    "ficheiro": "PC_ARQ.geojson",
    "ok": true,
    "elementos": 89,
-   "atualizado": "2026-12-07T01:22:53+00:00",
+   "atualizado": "2026-12-07T11:43:35+00:00",
    "erro": null,
    "ladrilhos": null
   },
@@ -59,7 +59,7 @@
    "ficheiro": "ICNF_SIC.geojson",
    "ok": true,
    "elementos": 0,
-   "atualizado": "2026-12-07T01:22:54+00:00",
+   "atualizado": "2026-12-07T11:43:36+00:00",
    "erro": null,
    "ladrilhos": null
   },
@@ -71,7 +71,7 @@
    "ficheiro": "DGT_RAN.geojson",
    "ok": true,
    "elementos": 3,
-   "atualizado": "2026-12-07T01:22:56+00:00",
+   "atualizado": "2026-12-07T11:43:38+00:00",
    "erro": null,
    "ladrilhos": null
   },
@@ -83,7 +83,7 @@
    "ficheiro": "DGT_AP.geojson",
    "ok": true,
    "elementos": 1,
-   "atualizado": "2026-12-07T01:22:56+00:00",
+   "atualizado": "2026-12-07T11:43:39+00:00",
    "erro": null,
    "ladrilhos": null
   },
@@ -95,7 +95,7 @@
    "ficheiro": "DGT_AIP.geojson",
    "ok": true,
    "elementos": 18,
-   "atualizado": "2026-12-07T01:22:56+00:00",
+   "atualizado": "2026-12-07T11:43:39+00:00",
    "erro": null,
    "ladrilhos": null
   },
@@ -107,7 +107,7 @@
    "ficheiro": "DGT_MG.geojson",
    "ok": true,
    "elementos": 16,
-   "atualizado": "2026-12-07T01:22:57+00:00",
+   "atualizado": "2026-12-07T11:43:39+00:00",
    "erro": null,
    "ladrilhos": null
   },
@@ -119,7 +119,7 @@
    "ficheiro": "DGT_AA.geojson",
    "ok": true,
    "elementos": 1,
-   "atualizado": "2026-12-07T01:22:58+00:00",
+   "atualizado": "2026-12-07T11:43:40+00:00",
    "erro": null,
    "ladrilhos": null
   },
@@ -131,7 +131,7 @@
    "ficheiro": "DGT_AAPC.geojson",
    "ok": true,
    "elementos": 0,
-   "atualizado": "2026-12-07T01:22:58+00:00",
+   "atualizado": "2026-12-07T11:43:40+00:00",
    "erro": null,
    "ladrilhos": null
   },
@@ -143,7 +143,7 @@
    "ficheiro": "DGT_CASAP.geojson",
    "ok": true,
    "elementos": 0,
-   "atualizado": "2026-12-07T01:22:58+00:00",
+   "atualizado": "2026-12-07T11:43:40+00:00",
    "erro": null,
    "ladrilhos": null
   },
@@ -155,7 +155,7 @@
    "ficheiro": "DGT_DN.geojson",
    "ok": true,
    "elementos": 10,
-   "atualizado": "2026-12-07T01:22:58+00:00",
+   "atualizado": "2026-12-07T11:43:41+00:00",
    "erro": null,
    "ladrilhos": null
   },
@@ -167,7 +167,7 @@
    "ficheiro": "DGT_ZPE.geojson",
    "ok": true,
    "elementos": 0,
-   "atualizado": "2026-12-07T01:22:58+00:00",
+   "atualizado": "2026-12-07T11:43:41+00:00",
    "erro": null,
    "ladrilhos": null
   },
@@ -179,7 +179,7 @@
    "ficheiro": "DGT_ZEC.geojson",
    "ok": true,
    "elementos": 0,
-   "atualizado": "2026-12-07T01:22:58+00:00",
+   "atualizado": "2026-12-07T11:43:41+00:00",
    "erro": null,
    "ladrilhos": null
   },
@@ -192,7 +192,7 @@
    "ficheiro": "DGT_CPIR.geojson",
    "ok": true,
    "elementos": 42,
-   "atualizado": "2026-12-07T01:23:25+00:00",
+   "atualizado": "2026-12-07T11:44:08+00:00",
    "erro": null,
    "ladrilhos": null
   },
@@ -204,7 +204,7 @@
    "ficheiro": "DGT_SGIFR.geojson",
    "ok": true,
    "elementos": 535,
-   "atualizado": "2026-12-07T01:23:35+00:00",
+   "atualizado": "2026-12-07T11:44:19+00:00",
    "erro": null,
    "ladrilhos": null
   },
@@ -216,7 +216,7 @@
    "ficheiro": "DGT_RRN.geojson",
    "ok": true,
    "elementos": 154,
-   "atualizado": "2026-12-07T01:23:37+00:00",
+   "atualizado": "2026-12-07T11:44:20+00:00",
    "erro": null,
    "ladrilhos": null
   },
@@ -228,7 +228,7 @@
    "ficheiro": "DGT_RFN.geojson",
    "ok": true,
    "elementos": 24,
-   "atualizado": "2026-12-07T01:23:37+00:00",
+   "atualizado": "2026-12-07T11:44:20+00:00",
    "erro": null,
    "ladrilhos": null
   },
@@ -240,7 +240,7 @@
    "ficheiro": "DGT_RE.geojson",
    "ok": true,
    "elementos": 10,
-   "atualizado": "2026-12-07T01:23:37+00:00",
+   "atualizado": "2026-12-07T11:44:21+00:00",
    "erro": null,
    "ladrilhos": null
   },
@@ -252,7 +252,7 @@
    "ficheiro": "APA_INUND.geojson",
    "ok": true,
    "elementos": 1,
-   "atualizado": "2026-12-07T01:23:42+00:00",
+   "atualizado": "2026-12-07T11:44:23+00:00",
    "erro": null,
    "ladrilhos": null
   },
@@ -264,7 +264,7 @@
    "ficheiro": "APA_POC_GALG.geojson",
    "ok": true,
    "elementos": 2,
-   "atualizado": "2026-12-07T01:23:45+00:00",
+   "atualizado": "2026-12-07T11:44:23+00:00",
    "erro": null,
    "ladrilhos": null
   },
@@ -276,7 +276,7 @@
    "ficheiro": "APA_POC_EROS.geojson",
    "ok": true,
    "elementos": 2,
-   "atualizado": "2026-12-07T01:23:47+00:00",
+   "atualizado": "2026-12-07T11:44:24+00:00",
    "erro": null,
    "ladrilhos": null
   },
@@ -288,7 +288,7 @@
    "ficheiro": "ICNF_RF.geojson",
    "ok": true,
    "elementos": 0,
-   "atualizado": "2026-12-07T01:23:47+00:00",
+   "atualizado": "2026-12-07T11:44:24+00:00",
    "erro": null,
    "ladrilhos": null
   },
@@ -300,7 +300,7 @@
    "ficheiro": "DGT_DPH.geojson",
    "ok": true,
    "elementos": 0,
-   "atualizado": "2026-12-07T01:24:03+00:00",
+   "atualizado": "2026-12-07T11:44:55+00:00",
    "erro": null,
    "ladrilhos": null
   },
@@ -310,7 +310,7 @@
    "app": "pat",
    "entidade": "Património Cultural, I.P.",
    "ok": false,
-   "tentativa": "2026-12-07T01:39:04+00:00",
+   "tentativa": "2026-12-07T12:00:01+00:00",
    "erro": "mais de 15 min sem terminar"
   },
   "DGT_EIP": {
@@ -319,7 +319,7 @@
    "app": "edificios_publicos_valor",
    "entidade": "Entidade que tutela o edifício",
    "ok": false,
-   "tentativa": "2026-12-07T01:54:05+00:00",
+   "tentativa": "2026-12-07T12:15:02+00:00",
    "erro": "mais de 15 min sem terminar"
   },
   "DGT_GO": {
@@ -328,7 +328,7 @@
    "app": "gas",
    "entidade": "REN Gasodutos e DGEG",
    "ok": false,
-   "tentativa": "2026-12-07T02:09:10+00:00",
+   "tentativa": "2026-12-07T12:30:10+00:00",
    "erro": "mais de 15 min sem terminar"
   },
   "DGT_TC": {
@@ -337,7 +337,7 @@
    "app": "telecomunicacoes_radioeletricas",
    "entidade": "ANACOM",
    "ok": false,
-   "tentativa": "2026-12-07T02:09:10+00:00",
+   "tentativa": "2026-12-07T12:30:10+00:00",
    "erro": "DGT sem resposta nesta execução"
   },
   "DGT_IPE": {
@@ -346,7 +346,7 @@
    "app": "militar",
    "entidade": "PSP / Defesa Nacional",
    "ok": false,
-   "tentativa": "2026-12-07T02:09:10+00:00",
+   "tentativa": "2026-12-07T12:30:10+00:00",
    "erro": "DGT sem resposta nesta execução"
   },
   "DGT_EPTM": {
@@ -355,7 +355,7 @@
    "app": "estabelecimentos_prisionais",
    "entidade": "DGRSP",
    "ok": false,
-   "tentativa": "2026-12-07T02:09:10+00:00",
+   "tentativa": "2026-12-07T12:30:10+00:00",
    "erro": "DGT sem resposta nesta execução"
   },
   "DGT_IA": {
@@ -364,7 +364,7 @@
    "app": "instalacoes_aduaneiras",
    "entidade": "Autoridade Tributária e Aduaneira",
    "ok": false,
-   "tentativa": "2026-12-07T02:09:10+00:00",
+   "tentativa": "2026-12-07T12:30:10+00:00",
    "erro": "DGT sem resposta nesta execução"
   },
   "DGT_OAH": {
@@ -373,7 +373,7 @@
    "app": "aproveitamentos_hidroagricolas",
    "entidade": "DGADR e associação de regantes",
    "ok": false,
-   "tentativa": "2026-12-07T02:09:10+00:00",
+   "tentativa": "2026-12-07T12:30:10+00:00",
    "erro": "DGT sem resposta nesta execução"
   },
   "DGT_EAF": {
@@ -382,7 +382,7 @@
    "app": "sobreiro_azinheira",
    "entidade": "ICNF, I.P. / DRAP",
    "ok": false,
-   "tentativa": "2026-12-07T02:09:10+00:00",
+   "tentativa": "2026-12-07T12:30:10+00:00",
    "erro": "DGT sem resposta nesta execução"
   },
   "DGT_RG": {
@@ -391,7 +391,7 @@
    "app": "",
    "entidade": "DGEG",
    "ok": false,
-   "tentativa": "2026-12-07T02:09:10+00:00",
+   "tentativa": "2026-12-07T12:30:10+00:00",
    "erro": "DGT sem resposta nesta execução"
   },
   "DGT_CRUS": {
@@ -403,7 +403,150 @@
    "ficheiro": "DGT_CRUS.geojson",
    "ok": true,
    "elementos": 800,
-   "atualizado": "2026-12-07T02:09:25+00:00",
+   "atualizado": "2026-12-07T12:30:27+00:00",
+   "erro": null,
+   "ladrilhos": null
+  },
+  "ORD_QUALIFICACAO": {
+   "origem": "Câmara Municipal do Porto (dados abertos, PDM 2021)",
+   "descricao": "Planta de ordenamento do PDM: qualificação do solo",
+   "app": null,
+   "entidade": "Câmara Municipal do Porto",
+   "ordenamento": true,
+   "ficheiro": "ORD_QUALIFICACAO.geojson",
+   "ok": true,
+   "elementos": 717,
+   "atualizado": "2026-12-07T12:30:39+00:00",
+   "erro": null,
+   "ladrilhos": null
+  },
+  "ORD_PP": {
+   "origem": "Câmara Municipal do Porto (dados abertos, PDM 2021)",
+   "descricao": "Planos de pormenor",
+   "app": null,
+   "entidade": "Câmara Municipal do Porto",
+   "ordenamento": true,
+   "ficheiro": "ORD_PP.geojson",
+   "ok": true,
+   "elementos": 3,
+   "atualizado": "2026-12-07T12:30:39+00:00",
+   "erro": null,
+   "ladrilhos": null
+  },
+  "ORD_UOPG": {
+   "origem": "Câmara Municipal do Porto (dados abertos, PDM 2021)",
+   "descricao": "Unidades operativas de planeamento e gestão",
+   "app": null,
+   "entidade": "Câmara Municipal do Porto",
+   "ordenamento": true,
+   "ficheiro": "ORD_UOPG.geojson",
+   "ok": true,
+   "elementos": 12,
+   "atualizado": "2026-12-07T12:30:39+00:00",
+   "erro": null,
+   "ladrilhos": null
+  },
+  "ORD_RUIDO": {
+   "origem": "Câmara Municipal do Porto (dados abertos, PDM 2021)",
+   "descricao": "Zonamento acústico do PDM",
+   "app": null,
+   "entidade": "Câmara Municipal do Porto",
+   "ordenamento": true,
+   "ficheiro": "ORD_RUIDO.geojson",
+   "ok": true,
+   "elementos": 47,
+   "atualizado": "2026-12-07T12:30:50+00:00",
+   "erro": null,
+   "ladrilhos": null
+  },
+  "CM_PAT_ZP": {
+   "origem": "Câmara Municipal do Porto (dados abertos, PDM 2021)",
+   "descricao": "Zona de proteção de imóvel classificado ou em vias de classificação (carta de património do PDM)",
+   "app": "pat",
+   "entidade": "Câmara Municipal do Porto",
+   "por_elemento": false,
+   "ficheiro": "CM_PAT_ZP.geojson",
+   "ok": true,
+   "elementos": 135,
+   "atualizado": "2026-12-07T12:31:00+00:00",
+   "erro": null,
+   "ladrilhos": null
+  },
+  "CM_PAT_NAEDIF": {
+   "origem": "Câmara Municipal do Porto (dados abertos, PDM 2021)",
+   "descricao": "Zona non aedificandi de imóvel classificado (carta de património do PDM)",
+   "app": "pat",
+   "entidade": "Câmara Municipal do Porto",
+   "por_elemento": false,
+   "ficheiro": "CM_PAT_NAEDIF.geojson",
+   "ok": true,
+   "elementos": 10,
+   "atualizado": "2026-12-07T12:31:00+00:00",
+   "erro": null,
+   "ladrilhos": null
+  },
+  "CM_PAT_IMOVEIS": {
+   "origem": "Câmara Municipal do Porto (dados abertos, PDM 2021)",
+   "descricao": "Imóvel de interesse patrimonial (carta de património do PDM)",
+   "app": null,
+   "entidade": "Câmara Municipal do Porto",
+   "por_elemento": false,
+   "ficheiro": "CM_PAT_IMOVEIS.geojson",
+   "ok": true,
+   "elementos": 1874,
+   "atualizado": "2026-12-07T12:31:00+00:00",
+   "erro": null,
+   "ladrilhos": null
+  },
+  "CM_PAT_CONJUNTOS": {
+   "origem": "Câmara Municipal do Porto (dados abertos, PDM 2021)",
+   "descricao": "Conjunto de interesse urbanístico e arquitetónico (carta de património do PDM)",
+   "app": null,
+   "entidade": "Câmara Municipal do Porto",
+   "por_elemento": false,
+   "ficheiro": "CM_PAT_CONJUNTOS.geojson",
+   "ok": true,
+   "elementos": 50,
+   "atualizado": "2026-12-07T12:31:00+00:00",
+   "erro": null,
+   "ladrilhos": null
+  },
+  "CM_ARQUEOLOGIA": {
+   "origem": "Câmara Municipal do Porto (dados abertos, PDM 2021)",
+   "descricao": "Área de sensibilidade arqueológica (carta de património do PDM)",
+   "app": "arqueologia",
+   "entidade": "Câmara Municipal do Porto",
+   "por_elemento": false,
+   "ficheiro": "CM_ARQUEOLOGIA.geojson",
+   "ok": true,
+   "elementos": 100,
+   "atualizado": "2026-12-07T12:31:12+00:00",
+   "erro": null,
+   "ladrilhos": null
+  },
+  "CM_INUNDAVEIS": {
+   "origem": "Câmara Municipal do Porto (dados abertos, PDM 2021)",
+   "descricao": "Área inundável (carta de riscos naturais do PDM)",
+   "app": "hidrico",
+   "entidade": "Câmara Municipal do Porto",
+   "por_elemento": true,
+   "ficheiro": "CM_INUNDAVEIS.geojson",
+   "ok": true,
+   "elementos": 17,
+   "atualizado": "2026-12-07T12:31:13+00:00",
+   "erro": null,
+   "ladrilhos": null
+  },
+  "CM_INSTAVEIS": {
+   "origem": "Câmara Municipal do Porto (dados abertos, PDM 2021)",
+   "descricao": "Zona instável ou potencialmente instável (carta de riscos naturais do PDM)",
+   "app": null,
+   "entidade": "Câmara Municipal do Porto",
+   "por_elemento": false,
+   "ficheiro": "CM_INSTAVEIS.geojson",
+   "ok": true,
+   "elementos": 17,
+   "atualizado": "2026-12-07T12:31:13+00:00",
    "erro": null,
    "ladrilhos": null
   }
