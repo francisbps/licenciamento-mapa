@@ -326,6 +326,43 @@ def zip_shp(f, limite):
             yield elemento(g if graus else transform(de_pttm, g), limite, rec.record.as_dict(), camada=f["descricao"])
 
 
+GPKG = {}  # ficheiros já descarregados nesta execução (várias fontes saem do mesmo GeoPackage)
+
+
+def gpkg(f, limite):
+    """GeoPackage de dados abertos (ex.: PDM 2021 do Porto): lê as camadas indicadas com o sqlite3 do Python.
+    A geometria de cada linha é um cabeçalho GeoPackage seguido de WKB; passa-se para graus se vier noutro sistema."""
+    import sqlite3
+    import tempfile
+    url = f["url"]
+    if url not in GPKG:
+        tmp = tempfile.NamedTemporaryFile(suffix=".gpkg", delete=False)
+        with sessao.get(url, stream=True, timeout=ESPERA) as r:
+            r.raise_for_status()
+            for bloco in r.iter_content(1 << 20):
+                tmp.write(bloco)
+        tmp.close()
+        GPKG[url] = tmp.name
+    c = sqlite3.connect(GPKG[url])
+    for camada in f["camadas"]:
+        linha = c.execute("select column_name, srs_id from gpkg_geometry_columns where table_name = ?", (camada,)).fetchone()
+        if not linha:
+            raise RuntimeError(f"camada {camada!r} não existe no ficheiro")
+        col, srs = linha
+        passa = None if srs == 4326 else Transformer.from_crs(srs, 4326, always_xy=True).transform
+        cur = c.execute(f'select * from "{camada}"')
+        nomes = [d[0] for d in cur.description]
+        for row in cur:
+            props = dict(zip(nomes, row))
+            blob = props.pop(col)
+            if not blob or blob[:2] != b"GP" or blob[3] & 0x10:  # sem geometria ou geometria vazia
+                continue
+            envelope = {0: 0, 1: 32, 2: 48, 3: 48, 4: 64}[(blob[3] >> 1) & 7]
+            g = shapely.force_2d(shapely.from_wkb(bytes(blob[8 + envelope:])))
+            yield elemento(transform(passa, g) if passa else g, limite,
+                           {k: v for k, v in props.items() if not isinstance(v, bytes)}, camada=f.get("descricao"))
+
+
 def wfs_geoserver(servico, camada, limite):
     """Camada de um GeoServer, pedida por WFS em páginas. Com "caixa", só a zona do concelho
     (na forma urn, a ordem latitude, longitude é a da norma)."""
@@ -582,7 +619,7 @@ def carregar(chave, cfg, municipios, cfgs):
         origem = f"Câmara Municipal de {cfg['nome']} (planta de condicionantes)"
         m = municipios.get(chave) or municipios.get(chave.replace("-", " ")) or {}
         servicos = m.get("servicos", [])
-        vistas = set()
+        vistas = {f["fonte"] for f in cfg.get("extra", [])}  # fontes CM_ próprias do concelho (ex.: dados abertos)
         for n, s in enumerate(servicos, 1):
             pre = "CM_" if len(servicos) == 1 else f"CM_{n}_"
             try:
@@ -643,6 +680,8 @@ def carregar(chave, cfg, municipios, cfgs):
             gerador = wfs_geoserver({**f, "nome": meta["descricao"]}, f["camada"], folga)
         elif f.get("tipo") == "zipshp":
             gerador = zip_shp(f, folga)
+        elif f.get("tipo") == "gpkg":
+            gerador = gpkg(f, folga)
         elif f.get("ogc") and f.get("por_dtcc"):
             gerador = ogc_do_concelho(f, cfg, folga)
         elif f.get("ogc"):

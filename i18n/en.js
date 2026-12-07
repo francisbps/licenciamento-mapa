@@ -1578,7 +1578,9 @@ window.I18N_EN = {
 "Plano de pormenor": "Detailed plan (plano de pormenor)",
 "Plano de urbanização": "Urbanisation plan (plano de urbanização)",
 "Ainda não temos o ordenamento do PDM guardado para este concelho.": "We do not yet have this municipality's PDM zoning stored.",
-"Nenhum plano de pormenor, plano de urbanização ou loteamento registado neste ponto.": "No detailed plan, urbanisation plan or subdivision recorded at this point."
+"Nenhum plano de pormenor, plano de urbanização ou loteamento registado neste ponto.": "No detailed plan, urbanisation plan or subdivision recorded at this point.",
+"Unidade operativa de planeamento e gestão": "Planning and management unit (UOPG)",
+"Zonamento acústico": "Noise zoning"
 },
 "h": {
 "A sua obra precisa de licença? <em>Saiba o que fazer.</em>": "Does your project need a licence? <em>Find out what to do.</em>",

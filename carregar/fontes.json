@@ -408,7 +408,146 @@
     "nome": "Porto",
     "dico": "1312",
     "camara": true,
-    "ren": "NORTE"
+    "ren": "NORTE",
+    "extra": [
+      {
+        "fonte": "ORD_QUALIFICACAO",
+        "tipo": "gpkg",
+        "url": "https://dadosabertos.cm-porto.pt/dataset/6b1cdb11-9e19-11f1-84ed-6abdb6d5cf34/resource/49c3cfbf-8ca1-49ab-b9a0-645bf52ad11f/download/po_cqs.gpkg",
+        "camadas": [
+          "PO_QSFUNCIONAL_PL"
+        ],
+        "descricao": "Planta de ordenamento do PDM: qualificação do solo",
+        "origem": "Câmara Municipal do Porto (dados abertos, PDM 2021)",
+        "app": null,
+        "entidade": "Câmara Municipal do Porto",
+        "ordenamento": true
+      },
+      {
+        "fonte": "ORD_PP",
+        "tipo": "gpkg",
+        "url": "https://dadosabertos.cm-porto.pt/dataset/6b1cdb11-9e19-11f1-84ed-6abdb6d5cf34/resource/49c3cfbf-8ca1-49ab-b9a0-645bf52ad11f/download/po_cqs.gpkg",
+        "camadas": [
+          "PO_AIPMPPORMENOR_PL"
+        ],
+        "descricao": "Planos de pormenor",
+        "origem": "Câmara Municipal do Porto (dados abertos, PDM 2021)",
+        "app": null,
+        "entidade": "Câmara Municipal do Porto",
+        "ordenamento": true
+      },
+      {
+        "fonte": "ORD_UOPG",
+        "tipo": "gpkg",
+        "url": "https://dadosabertos.cm-porto.pt/dataset/6b1cdb11-9e19-11f1-84ed-6abdb6d5cf34/resource/49c3cfbf-8ca1-49ab-b9a0-645bf52ad11f/download/po_cqs.gpkg",
+        "camadas": [
+          "PO_UOPGESTAO_PL"
+        ],
+        "descricao": "Unidades operativas de planeamento e gestão",
+        "origem": "Câmara Municipal do Porto (dados abertos, PDM 2021)",
+        "app": null,
+        "entidade": "Câmara Municipal do Porto",
+        "ordenamento": true
+      },
+      {
+        "fonte": "ORD_RUIDO",
+        "tipo": "gpkg",
+        "url": "https://dadosabertos.cm-porto.pt/dataset/6b4b3dad-9e19-11f1-84ed-6abdb6d5cf34/resource/936f67d9-c946-42a4-b087-04cf584dca41/download/po_cza.gpkg",
+        "camadas": [
+          "PO_ZACUSTICO_PL"
+        ],
+        "descricao": "Zonamento acústico do PDM",
+        "origem": "Câmara Municipal do Porto (dados abertos, PDM 2021)",
+        "app": null,
+        "entidade": "Câmara Municipal do Porto",
+        "ordenamento": true
+      },
+      {
+        "fonte": "CM_PAT_ZP",
+        "tipo": "gpkg",
+        "url": "https://dadosabertos.cm-porto.pt/dataset/6ad12c0d-9e19-11f1-84ed-6abdb6d5cf34/resource/04be4759-e9b3-44ec-a09d-61e2b51240af/download/po_cpi.gpkg",
+        "camadas": [
+          "PO_ZPICVCLASSIFICACAO_PL"
+        ],
+        "descricao": "Zona de proteção de imóvel classificado ou em vias de classificação (carta de património do PDM)",
+        "origem": "Câmara Municipal do Porto (dados abertos, PDM 2021)",
+        "app": "pat",
+        "entidade": "Câmara Municipal do Porto"
+      },
+      {
+        "fonte": "CM_PAT_NAEDIF",
+        "tipo": "gpkg",
+        "url": "https://dadosabertos.cm-porto.pt/dataset/6ad12c0d-9e19-11f1-84ed-6abdb6d5cf34/resource/04be4759-e9b3-44ec-a09d-61e2b51240af/download/po_cpi.gpkg",
+        "camadas": [
+          "PO_ZNAEDIFICANDI_PL"
+        ],
+        "descricao": "Zona non aedificandi de imóvel classificado (carta de património do PDM)",
+        "origem": "Câmara Municipal do Porto (dados abertos, PDM 2021)",
+        "app": "pat",
+        "entidade": "Câmara Municipal do Porto"
+      },
+      {
+        "fonte": "CM_PAT_IMOVEIS",
+        "tipo": "gpkg",
+        "url": "https://dadosabertos.cm-porto.pt/dataset/6ad12c0d-9e19-11f1-84ed-6abdb6d5cf34/resource/04be4759-e9b3-44ec-a09d-61e2b51240af/download/po_cpi.gpkg",
+        "camadas": [
+          "PO_CIVPATRIMONIAL_PL"
+        ],
+        "descricao": "Imóvel de interesse patrimonial (carta de património do PDM)",
+        "origem": "Câmara Municipal do Porto (dados abertos, PDM 2021)",
+        "app": null,
+        "entidade": "Câmara Municipal do Porto"
+      },
+      {
+        "fonte": "CM_PAT_CONJUNTOS",
+        "tipo": "gpkg",
+        "url": "https://dadosabertos.cm-porto.pt/dataset/6ad12c0d-9e19-11f1-84ed-6abdb6d5cf34/resource/04be4759-e9b3-44ec-a09d-61e2b51240af/download/po_cpi.gpkg",
+        "camadas": [
+          "PO_AIUARQUITETONICO_PL"
+        ],
+        "descricao": "Conjunto de interesse urbanístico e arquitetónico (carta de património do PDM)",
+        "origem": "Câmara Municipal do Porto (dados abertos, PDM 2021)",
+        "app": null,
+        "entidade": "Câmara Municipal do Porto"
+      },
+      {
+        "fonte": "CM_ARQUEOLOGIA",
+        "tipo": "gpkg",
+        "url": "https://dadosabertos.cm-porto.pt/dataset/6ae0bba1-9e19-11f1-84ed-6abdb6d5cf34/resource/81e30d1c-ea73-4042-8e43-a8b89d6ec013/download/po_cpii.gpkg",
+        "camadas": [
+          "PO_ASARQUEOLOGICA_PL"
+        ],
+        "descricao": "Área de sensibilidade arqueológica (carta de património do PDM)",
+        "origem": "Câmara Municipal do Porto (dados abertos, PDM 2021)",
+        "app": "arqueologia",
+        "entidade": "Câmara Municipal do Porto"
+      },
+      {
+        "fonte": "CM_INUNDAVEIS",
+        "tipo": "gpkg",
+        "url": "https://dadosabertos.cm-porto.pt/dataset/6b3b10d9-9e19-11f1-84ed-6abdb6d5cf34/resource/0a01f5b9-5d1c-4307-8a5c-9673f45010ab/download/po_crn_2alt.gpkg",
+        "camadas": [
+          "Áreas inundáveis",
+          "Perigosidade das áreas inundáveis (PGRI do Douro - 2.º ciclo)"
+        ],
+        "descricao": "Área inundável (carta de riscos naturais do PDM)",
+        "origem": "Câmara Municipal do Porto (dados abertos, PDM 2021)",
+        "app": "hidrico",
+        "entidade": "Câmara Municipal do Porto"
+      },
+      {
+        "fonte": "CM_INSTAVEIS",
+        "tipo": "gpkg",
+        "url": "https://dadosabertos.cm-porto.pt/dataset/6b3b10d9-9e19-11f1-84ed-6abdb6d5cf34/resource/0a01f5b9-5d1c-4307-8a5c-9673f45010ab/download/po_crn_2alt.gpkg",
+        "camadas": [
+          "Zona instável ou potencialmente instável"
+        ],
+        "descricao": "Zona instável ou potencialmente instável (carta de riscos naturais do PDM)",
+        "origem": "Câmara Municipal do Porto (dados abertos, PDM 2021)",
+        "app": null,
+        "entidade": "Câmara Municipal do Porto"
+      }
+    ]
   },
   "braga": {
     "nome": "Braga",

@@ -449,17 +449,19 @@ html.embed aside > div:first-child { padding-top: 0; }
     const cat = (a) => (/^n[ãa]o atribu/i.test(a.categoria_2021 || "") ? "" : a.categoria_2021);
     const linhas = [];
     const qual = t("ORD_QUALIFICACAO");
-    qual.forEach((a) => linhas.push({ tipo: "Qualificação do solo", nome: a.NOME || a.INFOPDM || "", d: art(a) }));
+    qual.forEach((a) => linhas.push({ tipo: "Qualificação do solo", nome: a.NOME || a.INFOPDM || [a.c_espaco, a.sc_espaco].filter(Boolean).join(" · "), d: art(a) }));
     if (!qual.length) t("DGT_CRUS").forEach((a) => linhas.push({ tipo: "Qualificação do solo", nome: [a.classe_2021, cat(a) || (a.classe_2021 ? "" : a.designacao_no_plano)].filter(Boolean).join(" · "),
       d: a.designacao_no_plano && cat(a) ? `No plano: ${a.designacao_no_plano}` : a.designacao_no_plano && a.classe_2021 ? `No plano: ${a.designacao_no_plano}` : "",
       nota: `Carta CRUS da DGT${a.data_pub_origem ? ", PDM de " + data(a.data_pub_origem) : ""}: pode não refletir a última alteração do PDM. Confirme na câmara.` }));
     t("ORD_INUNDACOES").forEach((a) => linhas.push({ tipo: "Vulnerabilidade às inundações", nome: a.VULNERABIL || "", d: art(a) }));
     let planos = 0;
-    [["ORD_PP", "Plano de pormenor"], ["ORD_PU", "Plano de urbanização"]].forEach(([f, tipo]) => t(f).filter((a) => !/revog/i.test(a.ESTADO || "")).forEach((a) => {
-      planos++; linhas.push({ tipo, nome: a.NOME || a.LABEL || "", d: [a.ESTADO, a.PUBLICACAO].filter(Boolean).join(" · ") });
+    [["ORD_PP", "Plano de pormenor"], ["ORD_PU", "Plano de urbanização"]].forEach(([f, tipo]) => t(f).filter((a) => !/revog/i.test(a.ESTADO || a.estado || "")).forEach((a) => {
+      planos++; linhas.push({ tipo, nome: a.NOME || a.LABEL || a.designacao || "", d: [a.ESTADO || a.estado, a.PUBLICACAO].filter(Boolean).join(" · ") });
     }));
+    t("ORD_UOPG").forEach((a) => { planos++; linhas.push({ tipo: "Unidade operativa de planeamento e gestão", nome: [a.numero && `UOPG ${a.numero}`, a.designacao].filter(Boolean).join(" · ") }); });
+    t("ORD_RUIDO").forEach((a) => linhas.push({ tipo: "Zonamento acústico", nome: a.tipo_za || a.designacao || "" }));
     t("ORD_LOTEAMENTOS").forEach((a) => { planos++; linhas.push({ tipo: "Loteamento", nome: a.NOME || "", d: [a.LOCAL, a.FREGUESIA].filter(Boolean).join(" · ") }); });
-    return { tem: fs.length > 0, temPlanos: fs.some(([f]) => /^ORD_(PP|PU|LOTEAMENTOS)$/.test(f)), planos, linhas: linhas.filter((x) => x.nome) };
+    return { tem: fs.length > 0, temPlanos: fs.some(([f]) => /^ORD_(PP|PU|LOTEAMENTOS|UOPG)$/.test(f)), planos, linhas: linhas.filter((x) => x.nome) };
   }
 
   async function analisar(lat, lng, concelhoP) {
