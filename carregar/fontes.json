@@ -309,6 +309,19 @@
       "codigo": "RG",
       "app": "",
       "entidade": "DGEG"
+    },
+    {
+      "fonte": "DGT_CRUS",
+      "ogc": [
+        "crus"
+      ],
+      "ordenamento": true,
+      "app": null,
+      "entidade": "Câmara municipal",
+      "descricao": "Classificação e qualificação do solo (PDM, carta CRUS da DGT)",
+      "origem": "DGT (CRUS, OGC API)",
+      "por_dtcc": true,
+      "pagina": 100
     }
   ],
   "_ren": {
@@ -322,7 +335,74 @@
     "nome": "Lisboa",
     "dico": "1106",
     "camara": true,
-    "ren": "LVT"
+    "ren": "LVT",
+    "extra": [
+      {
+        "fonte": "ORD_QUALIFICACAO",
+        "tipo": "ags",
+        "url": "https://websig.cm-lisboa.pt/MuniSIG/REST/sites/LxInterativa/map/mapservices/40/rest/services/x/MapServer",
+        "camadas": [
+          18
+        ],
+        "ordenamento": true,
+        "app": null,
+        "entidade": "Câmara Municipal de Lisboa",
+        "origem": "Câmara Municipal de Lisboa (Lisboa Interativa)",
+        "descricao": "Planta de ordenamento do PDM: qualificação do espaço"
+      },
+      {
+        "fonte": "ORD_INUNDACOES",
+        "tipo": "ags",
+        "url": "https://websig.cm-lisboa.pt/MuniSIG/REST/sites/LxInterativa/map/mapservices/40/rest/services/x/MapServer",
+        "camadas": [
+          36
+        ],
+        "ordenamento": true,
+        "app": null,
+        "entidade": "Câmara Municipal de Lisboa",
+        "origem": "Câmara Municipal de Lisboa (Lisboa Interativa)",
+        "descricao": "PDM: vulnerabilidade às inundações"
+      },
+      {
+        "fonte": "ORD_PP",
+        "tipo": "ags",
+        "url": "https://services.arcgis.com/1dSrzEWVQn5kHHyK/arcgis/rest/services/Planeamento/FeatureServer",
+        "camadas": [
+          0
+        ],
+        "ordenamento": true,
+        "app": null,
+        "entidade": "Câmara Municipal de Lisboa",
+        "origem": "Câmara Municipal de Lisboa (dados abertos)",
+        "descricao": "Planos de pormenor"
+      },
+      {
+        "fonte": "ORD_PU",
+        "tipo": "ags",
+        "url": "https://services.arcgis.com/1dSrzEWVQn5kHHyK/arcgis/rest/services/Planeamento/FeatureServer",
+        "camadas": [
+          1
+        ],
+        "ordenamento": true,
+        "app": null,
+        "entidade": "Câmara Municipal de Lisboa",
+        "origem": "Câmara Municipal de Lisboa (dados abertos)",
+        "descricao": "Planos de urbanização"
+      },
+      {
+        "fonte": "ORD_LOTEAMENTOS",
+        "tipo": "ags",
+        "url": "https://websig.cm-lisboa.pt/MuniSIG/REST/sites/LxInterativa/map/mapservices/2/rest/services/x/MapServer",
+        "camadas": [
+          13
+        ],
+        "ordenamento": true,
+        "app": null,
+        "entidade": "Câmara Municipal de Lisboa",
+        "origem": "Câmara Municipal de Lisboa (Lisboa Interativa)",
+        "descricao": "Loteamentos (limite)"
+      }
+    ]
   },
   "porto": {
     "nome": "Porto",

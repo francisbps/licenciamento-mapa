@@ -59,10 +59,11 @@ def pedir(url, params=None, tentativas=2):
             raise TimeoutError(f"mais de {TEMPO_FONTE // 60} min sem terminar")
         try:
             r = sessao.get(url, params=params, timeout=ESPERA)
-            if r.status_code == 429 and esperas < 6:
+            if r.status_code == 429 and esperas < 10:
                 # Demasiados pedidos (vários concelhos ao mesmo tempo): espera o que o servidor pedir e repete.
                 esperas += 1
-                time.sleep(min(int(r.headers.get("Retry-After") or 0) or 20 * esperas, 120))
+                print(f"   429 em {url.split('?')[0]}: espera {esperas}", flush=True)
+                time.sleep(min(int(r.headers.get("Retry-After") or 0) or 30 * esperas, 300))
                 continue
             r.raise_for_status()
             return r
@@ -244,6 +245,13 @@ OGCAPI = "https://ogcapi.dgterritorio.gov.pt/collections/{}/items"
 OGC_MAX = 10000  # o servidor da DGT não pagina para lá deste deslocamento (responde 429)
 
 
+def ogc_do_concelho(f, cfg, limite):
+    """Cartas nacionais com o código do concelho (CRUS): pede só as do concelho, que são muito menos do que as
+    da caixa (vizinhos incluídos) e não esgotam o limite de pedidos da OGC API. Se o filtro não der nada, pede pela caixa."""
+    els = list(ogcapi_dgt({**f, "filtros": [{"dtcc": cfg["dico"]}]}, limite))
+    yield from els or ogcapi_dgt(f, limite)
+
+
 def ogcapi_dgt(f, limite):
     """Cartas SRUP da OGC API da DGT (GeoJSON em graus, por páginas, só a zona do concelho).
     É o mesmo servidor da CAOP e responde muito melhor do que os WFS antigos da DGT.
@@ -256,7 +264,7 @@ def ogcapi_dgt(f, limite):
         x0, y0, x1, y1 = caixa
         if not limite.intersects(box(x0, y0, x1, y1)):
             return
-        url, params = OGCAPI.format(col), {"f": "json", "limit": 500, "bbox": f"{x0},{y0},{x1},{y1}", **filtro}
+        url, params = OGCAPI.format(col), {"f": "json", "limit": f.get("pagina", 500), "bbox": f"{x0},{y0},{x1},{y1}", **filtro}
         lote, offset = [], 0
         while url:
             j = json_ou_erro(pedir(url, params))
@@ -272,6 +280,8 @@ def ogcapi_dgt(f, limite):
             offset += len(j["features"])
             url = next((l["href"] for l in j.get("links") or [] if l.get("rel") == "next"), None) if j["features"] else None
             params = None
+            if url:
+                time.sleep(1)  # a OGC API limita os pedidos por minuto: com 5 concelhos em paralelo, a última carta (CRUS) dava 429
         for el in lote:
             chave = (col, el.get("id")) if el.get("id") is not None else None
             if chave:
@@ -619,12 +629,12 @@ def carregar(chave, cfg, municipios, cfgs):
         ren = cfg.get("ren")
         nacionais = ([{"fonte": "DGT_REN", "codigo": "REN", "app": "ren", "entidade": cfgs["_ren"][ren],
                        "descricao": "Reserva Ecológica Nacional", "ogc": ["srup_ren_areal", "srup_ren_linear"]}]
-                     if ren else []) + cfgs["_nacionais"]
+                     if ren else []) + cfgs["_nacionais"] + cfg.get("extra", [])
     esperas_dgt = 0
     for f in nacionais:
         meta = {"origem": f.get("origem") or "DGT (SNIT, SRUP)", "descricao": f.get("descricao") or f.get("codigo"),
                 "app": f["app"], "entidade": f["entidade"]}
-        for k in ("dist", "classe"):
+        for k in ("dist", "classe", "ordenamento"):
             if f.get(k):
                 meta[k] = f[k]
         if f.get("tipo") == "ags":
@@ -633,6 +643,8 @@ def carregar(chave, cfg, municipios, cfgs):
             gerador = wfs_geoserver({**f, "nome": meta["descricao"]}, f["camada"], folga)
         elif f.get("tipo") == "zipshp":
             gerador = zip_shp(f, folga)
+        elif f.get("ogc") and f.get("por_dtcc"):
+            gerador = ogc_do_concelho(f, cfg, folga)
         elif f.get("ogc"):
             gerador = ogcapi_dgt(f, folga)
         elif esperas_dgt >= 3:
