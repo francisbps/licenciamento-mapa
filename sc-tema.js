@@ -1,20 +1,19 @@
-/* Ponte Cívica PT · base comum, versão 1.3 (1/12/2026): tema claro ou escuro.
-   Este ficheiro é o mesmo em Concursos PT, Voz Cidadã PT e Licenciamento PT: altere a cópia de referência
-   e copie-a para os três. Carregue-o no <head>, depois de <meta name="theme-color"> e antes das folhas de
+/* Ponte Cívica PT · base comum, versão 1.4 (7/12/2026): tema claro ou escuro.
+   Este ficheiro é o mesmo nos quatro sites (Ponte Cívica PT, Voz Cidadã PT, Concursos PT e Licenciamento PT):
+   altere a cópia de referência e copie-a para os quatro. Carregue-o no <head>, depois de <meta name="theme-color"> e antes das folhas de
    estilo, para a página não piscar com o tema errado. O botão do tema é o elemento com id="btnTema".
 
-   A regra é a mesma nos três sites:
-   1. O site abre com o tema do aparelho (claro ou escuro).
-   2. O botão muda o tema e a escolha fica guardada neste navegador. Voltar ao tema do aparelho apaga a
-      escolha: o site volta a acompanhar o aparelho.
+   A regra é a mesma nos quatro sites (decisão do Francisco a 7/12/2026):
+   1. O site abre sempre em escuro, seja qual for o tema do aparelho.
+   2. O botão muda o tema e a escolha de claro fica guardada neste navegador. Voltar ao escuro apaga a
+      escolha: o site volta ao escuro por defeito.
    3. Ao passar de um site para outro pelas ligações da faixa e do rodapé, o tema vai junto
       (?tema=claro, ?tema=escuro ou ?tema=auto no endereço, que o site de chegada lê e apaga). */
 (function () {
   "use strict";
-  var CHAVE = "pc-tema"; // "claro" ou "escuro"; sem valor, o site acompanha o aparelho ("auto")
+  var CHAVE = "pc-tema"; // "claro" ou "escuro"; sem valor ("auto"), o site abre em escuro
   var SITES = /^https:\/\/(?:www\.)?(?:vozcidadapt\.com|concursospt\.com|licenciamentopt\.com|pontecivicapt\.com)(?:[\/?#]|$)/;
   var raiz = document.documentElement;
-  var mq = window.matchMedia("(prefers-color-scheme: dark)");
 
   function ler() {
     try { var t = localStorage.getItem(CHAVE); return t === "claro" || t === "escuro" ? t : "auto"; } catch (e) { return "auto"; }
@@ -36,11 +35,10 @@
   }
 
   var escolha = ler();
-  function escuro() { return escolha === "escuro" || (escolha === "auto" && mq.matches); }
+  function escuro() { return escolha !== "claro"; }
 
   function aplicar() {
-    if (escolha === "auto") raiz.removeAttribute("data-theme");
-    else raiz.setAttribute("data-theme", escolha === "escuro" ? "dark" : "light");
+    raiz.setAttribute("data-theme", escuro() ? "dark" : "light");
     var cor = escuro() ? "#0b0f14" : "#16202c"; // a cor da faixa de cima (--sc-faixa em sc.css)
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.content = cor;
@@ -64,10 +62,9 @@
   window.temaAtual = function () { return escolha; };
   window.mudarTema = mudar;
 
-  // O botão troca entre claro e escuro. Escolher o tema que o aparelho já tem é voltar a acompanhá-lo.
+  // O botão troca entre claro e escuro. Escolher o escuro é voltar ao tema por defeito.
   function alternar() {
-    var novo = escuro() ? "claro" : "escuro";
-    mudar((novo === "escuro") === mq.matches ? "auto" : novo);
+    mudar(escuro() ? "claro" : "auto");
   }
 
   // As ligações para os outros sites levam o tema que está à vista neste.
@@ -84,7 +81,6 @@
     document.addEventListener(tipo, levarTema, true);
   });
 
-  mq.addEventListener("change", aplicar);
   // A escolha feita noutro separador deste site chega aqui.
   window.addEventListener("storage", function (e) { if (e.key === CHAVE || e.key === null) { escolha = ler(); aplicar(); } });
 
