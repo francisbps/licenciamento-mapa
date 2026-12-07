@@ -1,6 +1,6 @@
 {
  "concelho": "grandola",
- "gerado": "2026-12-07T04:46:46+00:00",
+ "gerado": "2026-12-07T14:37:22+00:00",
  "fontes": {
   "DGT_REN": {
    "origem": "DGT (SNIT, SRUP)",
@@ -10,7 +10,7 @@
    "ficheiro": "DGT_REN.geojson",
    "ok": true,
    "elementos": 7,
-   "atualizado": "2026-12-07T03:40:00+00:00",
+   "atualizado": "2026-12-07T13:13:03+00:00",
    "erro": null,
    "ladrilhos": null
   },
@@ -22,7 +22,7 @@
    "ficheiro": "PC_CLASSIFICADO.geojson",
    "ok": true,
    "elementos": 41,
-   "atualizado": "2026-12-07T03:41:16+00:00",
+   "atualizado": "2026-12-07T13:14:20+00:00",
    "erro": null,
    "ladrilhos": null
   },
@@ -34,7 +34,7 @@
    "ficheiro": "PC_RESTRICOES.geojson",
    "ok": true,
    "elementos": 2,
-   "atualizado": "2026-12-07T03:41:17+00:00",
+   "atualizado": "2026-12-07T13:14:22+00:00",
    "erro": null,
    "ladrilhos": null
   },
@@ -47,7 +47,7 @@
    "ficheiro": "PC_ARQ.geojson",
    "ok": true,
    "elementos": 47,
-   "atualizado": "2026-12-07T03:41:18+00:00",
+   "atualizado": "2026-12-07T13:14:22+00:00",
    "erro": null,
    "ladrilhos": null
   },
@@ -59,7 +59,7 @@
    "ficheiro": "ICNF_SIC.geojson",
    "ok": true,
    "elementos": 2,
-   "atualizado": "2026-12-07T03:41:19+00:00",
+   "atualizado": "2026-12-07T13:14:23+00:00",
    "erro": null,
    "ladrilhos": null
   },
@@ -71,7 +71,7 @@
    "ficheiro": "DGT_RAN.geojson",
    "ok": true,
    "elementos": 4,
-   "atualizado": "2026-12-07T03:41:25+00:00",
+   "atualizado": "2026-12-07T13:14:29+00:00",
    "erro": null,
    "ladrilhos": null
   },
@@ -83,7 +83,7 @@
    "ficheiro": "DGT_AP.geojson",
    "ok": true,
    "elementos": 1,
-   "atualizado": "2026-12-07T03:41:25+00:00",
+   "atualizado": "2026-12-07T13:14:29+00:00",
    "erro": null,
    "ladrilhos": null
   },
@@ -95,7 +95,7 @@
    "ficheiro": "DGT_AIP.geojson",
    "ok": true,
    "elementos": 1,
-   "atualizado": "2026-12-07T03:41:26+00:00",
+   "atualizado": "2026-12-07T13:14:29+00:00",
    "erro": null,
    "ladrilhos": null
   },
@@ -107,7 +107,7 @@
    "ficheiro": "DGT_MG.geojson",
    "ok": true,
    "elementos": 76,
-   "atualizado": "2026-12-07T03:41:27+00:00",
+   "atualizado": "2026-12-07T13:14:31+00:00",
    "erro": null,
    "ladrilhos": null
   },
@@ -119,7 +119,7 @@
    "ficheiro": "DGT_AA.geojson",
    "ok": true,
    "elementos": 0,
-   "atualizado": "2026-12-07T03:41:27+00:00",
+   "atualizado": "2026-12-07T13:14:31+00:00",
    "erro": null,
    "ladrilhos": null
   },
@@ -131,7 +131,7 @@
    "ficheiro": "DGT_AAPC.geojson",
    "ok": true,
    "elementos": 1,
-   "atualizado": "2026-12-07T03:41:28+00:00",
+   "atualizado": "2026-12-07T13:14:32+00:00",
    "erro": null,
    "ladrilhos": null
   },
@@ -143,7 +143,7 @@
    "ficheiro": "DGT_CASAP.geojson",
    "ok": true,
    "elementos": 1,
-   "atualizado": "2026-12-07T03:41:28+00:00",
+   "atualizado": "2026-12-07T13:14:32+00:00",
    "erro": null,
    "ladrilhos": null
   },
@@ -155,7 +155,7 @@
    "ficheiro": "DGT_DN.geojson",
    "ok": true,
    "elementos": 2,
-   "atualizado": "2026-12-07T03:41:29+00:00",
+   "atualizado": "2026-12-07T13:14:32+00:00",
    "erro": null,
    "ladrilhos": null
   },
@@ -167,7 +167,7 @@
    "ficheiro": "DGT_ZPE.geojson",
    "ok": true,
    "elementos": 1,
-   "atualizado": "2026-12-07T03:41:29+00:00",
+   "atualizado": "2026-12-07T13:14:32+00:00",
    "erro": null,
    "ladrilhos": null
   },
@@ -179,7 +179,7 @@
    "ficheiro": "DGT_ZEC.geojson",
    "ok": true,
    "elementos": 2,
-   "atualizado": "2026-12-07T03:41:29+00:00",
+   "atualizado": "2026-12-07T13:14:33+00:00",
    "erro": null,
    "ladrilhos": null
   },
@@ -195,7 +195,7 @@
    "atualizado": "2026-11-16T20:32:35+00:00",
    "erro": "mais de 15 min sem terminar",
    "ladrilhos": null,
-   "tentativa": "2026-12-07T04:00:04+00:00"
+   "tentativa": "2026-12-07T13:33:08+00:00"
   },
   "DGT_SGIFR": {
    "origem": "DGT (SNIT, SRUP, OGC API)",
@@ -205,7 +205,7 @@
    "ficheiro": "DGT_SGIFR.geojson",
    "ok": true,
    "elementos": 1,
-   "atualizado": "2026-12-07T04:00:26+00:00",
+   "atualizado": "2026-12-07T13:33:29+00:00",
    "erro": null,
    "ladrilhos": null
   },
@@ -217,7 +217,7 @@
    "ficheiro": "DGT_RRN.geojson",
    "ok": true,
    "elementos": 26,
-   "atualizado": "2026-12-07T04:00:27+00:00",
+   "atualizado": "2026-12-07T13:33:31+00:00",
    "erro": null,
    "ladrilhos": null
   },
@@ -229,7 +229,7 @@
    "ficheiro": "DGT_RFN.geojson",
    "ok": true,
    "elementos": 18,
-   "atualizado": "2026-12-07T04:00:28+00:00",
+   "atualizado": "2026-12-07T13:33:31+00:00",
    "erro": null,
    "ladrilhos": null
   },
@@ -241,7 +241,7 @@
    "ficheiro": "DGT_RE.geojson",
    "ok": true,
    "elementos": 12,
-   "atualizado": "2026-12-07T04:00:28+00:00",
+   "atualizado": "2026-12-07T13:33:31+00:00",
    "erro": null,
    "ladrilhos": null
   },
@@ -253,7 +253,7 @@
    "ficheiro": "APA_INUND.geojson",
    "ok": true,
    "elementos": 0,
-   "atualizado": "2026-12-07T04:00:30+00:00",
+   "atualizado": "2026-12-07T13:33:33+00:00",
    "erro": null,
    "ladrilhos": null
   },
@@ -265,7 +265,7 @@
    "ficheiro": "APA_POC_GALG.geojson",
    "ok": true,
    "elementos": 2,
-   "atualizado": "2026-12-07T04:00:30+00:00",
+   "atualizado": "2026-12-07T13:33:34+00:00",
    "erro": null,
    "ladrilhos": null
   },
@@ -277,7 +277,7 @@
    "ficheiro": "APA_POC_EROS.geojson",
    "ok": true,
    "elementos": 2,
-   "atualizado": "2026-12-07T04:00:31+00:00",
+   "atualizado": "2026-12-07T13:33:34+00:00",
    "erro": null,
    "ladrilhos": null
   },
@@ -289,7 +289,7 @@
    "ficheiro": "ICNF_RF.geojson",
    "ok": true,
    "elementos": 0,
-   "atualizado": "2026-12-07T04:00:32+00:00",
+   "atualizado": "2026-12-07T13:33:35+00:00",
    "erro": null,
    "ladrilhos": null
   },
@@ -301,10 +301,9 @@
    "ficheiro": "DGT_DPH.geojson",
    "ok": true,
    "elementos": 0,
-   "atualizado": "2026-12-07T02:33:12+00:00",
-   "erro": "HTTPSConnectionPool(host='servicos.dgterritorio.pt', port=443): Read timed out. (read timeout=150)",
-   "ladrilhos": null,
-   "tentativa": "2026-12-07T04:05:43+00:00"
+   "atualizado": "2026-12-07T13:33:45+00:00",
+   "erro": null,
+   "ladrilhos": null
   },
   "DGT_IC": {
    "origem": "DGT (SNIT, SRUP)",
@@ -312,8 +311,8 @@
    "app": "pat",
    "entidade": "Património Cultural, I.P.",
    "ok": false,
-   "tentativa": "2026-12-07T04:10:54+00:00",
-   "erro": "HTTPSConnectionPool(host='servicos.dgterritorio.pt', port=443): Read timed out. (read timeout=150)"
+   "tentativa": "2026-12-07T13:48:55+00:00",
+   "erro": "mais de 15 min sem terminar"
   },
   "DGT_EIP": {
    "origem": "DGT (SNIT, SRUP)",
@@ -321,7 +320,7 @@
    "app": "edificios_publicos_valor",
    "entidade": "Entidade que tutela o edifício",
    "ok": false,
-   "tentativa": "2026-12-07T04:28:24+00:00",
+   "tentativa": "2026-12-07T14:03:57+00:00",
    "erro": "mais de 15 min sem terminar"
   },
   "DGT_GO": {
@@ -330,8 +329,8 @@
    "app": "gas",
    "entidade": "REN Gasodutos e DGEG",
    "ok": false,
-   "tentativa": "2026-12-07T04:28:24+00:00",
-   "erro": "DGT sem resposta nesta execução"
+   "tentativa": "2026-12-07T14:19:01+00:00",
+   "erro": "mais de 15 min sem terminar"
   },
   "DGT_TC": {
    "origem": "DGT (SNIT, SRUP)",
@@ -339,7 +338,7 @@
    "app": "telecomunicacoes_radioeletricas",
    "entidade": "ANACOM",
    "ok": false,
-   "tentativa": "2026-12-07T04:28:24+00:00",
+   "tentativa": "2026-12-07T14:19:01+00:00",
    "erro": "DGT sem resposta nesta execução"
   },
   "DGT_IPE": {
@@ -348,7 +347,7 @@
    "app": "militar",
    "entidade": "PSP / Defesa Nacional",
    "ok": false,
-   "tentativa": "2026-12-07T04:28:24+00:00",
+   "tentativa": "2026-12-07T14:19:01+00:00",
    "erro": "DGT sem resposta nesta execução"
   },
   "DGT_EPTM": {
@@ -357,7 +356,7 @@
    "app": "estabelecimentos_prisionais",
    "entidade": "DGRSP",
    "ok": false,
-   "tentativa": "2026-12-07T04:28:24+00:00",
+   "tentativa": "2026-12-07T14:19:01+00:00",
    "erro": "DGT sem resposta nesta execução"
   },
   "DGT_IA": {
@@ -366,7 +365,7 @@
    "app": "instalacoes_aduaneiras",
    "entidade": "Autoridade Tributária e Aduaneira",
    "ok": false,
-   "tentativa": "2026-12-07T04:28:24+00:00",
+   "tentativa": "2026-12-07T14:19:01+00:00",
    "erro": "DGT sem resposta nesta execução"
   },
   "DGT_OAH": {
@@ -375,7 +374,7 @@
    "app": "aproveitamentos_hidroagricolas",
    "entidade": "DGADR e associação de regantes",
    "ok": false,
-   "tentativa": "2026-12-07T04:28:24+00:00",
+   "tentativa": "2026-12-07T14:19:01+00:00",
    "erro": "DGT sem resposta nesta execução"
   },
   "DGT_EAF": {
@@ -384,7 +383,7 @@
    "app": "sobreiro_azinheira",
    "entidade": "ICNF, I.P. / DRAP",
    "ok": false,
-   "tentativa": "2026-12-07T04:28:24+00:00",
+   "tentativa": "2026-12-07T14:19:01+00:00",
    "erro": "DGT sem resposta nesta execução"
   },
   "DGT_RG": {
@@ -393,7 +392,7 @@
    "app": "",
    "entidade": "DGEG",
    "ok": false,
-   "tentativa": "2026-12-07T04:28:24+00:00",
+   "tentativa": "2026-12-07T14:19:01+00:00",
    "erro": "DGT sem resposta nesta execução"
   },
   "DGT_CRUS": {
@@ -403,7 +402,7 @@
    "entidade": "Câmara municipal",
    "ordenamento": true,
    "ok": false,
-   "tentativa": "2026-12-07T04:46:46+00:00",
+   "tentativa": "2026-12-07T14:37:22+00:00",
    "erro": "mais de 15 min sem terminar"
   }
  }
