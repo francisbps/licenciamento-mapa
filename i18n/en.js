@@ -1571,7 +1571,14 @@ window.I18N_EN = {
 "Petições, consultas e direitos de participação": "Petitions, consultations and participation rights",
 "O que a sua obra precisa para ser licenciada": "What your building work needs to get permission",
 "O Licenciamento PT é uma ferramenta de apoio gratuita e não é um serviço oficial do Estado": "Licenciamento PT is a free support tool and is not an official State service",
-"Não é parecer jurídico nem técnico": "It is not legal or technical advice"
+"Não é parecer jurídico nem técnico": "It is not legal or technical advice",
+"Ordenamento do PDM": "PDM zoning",
+"Qualificação do solo": "Land-use category",
+"Vulnerabilidade às inundações": "Flood vulnerability",
+"Plano de pormenor": "Detailed plan (plano de pormenor)",
+"Plano de urbanização": "Urbanisation plan (plano de urbanização)",
+"Ainda não temos o ordenamento do PDM guardado para este concelho.": "We do not yet have this municipality's PDM zoning stored.",
+"Nenhum plano de pormenor, plano de urbanização ou loteamento registado neste ponto.": "No detailed plan, urbanisation plan or subdivision recorded at this point."
 },
 "h": {
 "A sua obra precisa de licença? <em>Saiba o que fazer.</em>": "Does your project need a licence? <em>Find out what to do.</em>",
@@ -1592,6 +1599,22 @@ window.I18N_EN = {
 "Contacto: <a href=\"mailto:contacto@licenciamentopt.com\">contacto@licenciamentopt.com</a>.": "Contact: <a href=\"mailto:contacto@licenciamentopt.com\">contacto@licenciamentopt.com</a>."
 },
 "p": [
+[
+"Regulamento do PDM: (.+)",
+"PDM regulation: $1"
+],
+[
+"No plano: (.+)",
+"In the plan: $1"
+],
+[
+"Carta CRUS da DGT, PDM de (.+?): pode não refletir a última alteração do PDM\\. Confirme na câmara\\.",
+"DGT CRUS map, PDM of $1: may not reflect the latest PDM amendment. Check with the council."
+],
+[
+"Carta CRUS da DGT: pode não refletir a última alteração do PDM\\. Confirme na câmara\\.",
+"DGT CRUS map: may not reflect the latest PDM amendment. Check with the council."
+],
 [
 "(.+?) · ([^·]+?) · alterada a (.+)",
 "{1} · $2 · edited $3"
