@@ -62,6 +62,7 @@ def pedir(url, params=None, tentativas=2):
             if r.status_code == 429 and esperas < 10:
                 # Demasiados pedidos (vários concelhos ao mesmo tempo): espera o que o servidor pedir e repete.
                 esperas += 1
+                print(f"   429 em {url.split('?')[0]}: espera {esperas}", flush=True)
                 time.sleep(min(int(r.headers.get("Retry-After") or 0) or 30 * esperas, 300))
                 continue
             r.raise_for_status()
@@ -242,6 +243,13 @@ OGCAPI = "https://ogcapi.dgterritorio.gov.pt/collections/{}/items"
 
 
 OGC_MAX = 10000  # o servidor da DGT não pagina para lá deste deslocamento (responde 429)
+
+
+def ogc_do_concelho(f, cfg, limite):
+    """Cartas nacionais com o código do concelho (CRUS): pede só as do concelho, que são muito menos do que as
+    da caixa (vizinhos incluídos) e não esgotam o limite de pedidos da OGC API. Se o filtro não der nada, pede pela caixa."""
+    els = list(ogcapi_dgt({**f, "filtros": [{"dtcc": cfg["dico"]}]}, limite))
+    yield from els or ogcapi_dgt(f, limite)
 
 
 def ogcapi_dgt(f, limite):
@@ -635,6 +643,8 @@ def carregar(chave, cfg, municipios, cfgs):
             gerador = wfs_geoserver({**f, "nome": meta["descricao"]}, f["camada"], folga)
         elif f.get("tipo") == "zipshp":
             gerador = zip_shp(f, folga)
+        elif f.get("ogc") and f.get("por_dtcc"):
+            gerador = ogc_do_concelho(f, cfg, folga)
         elif f.get("ogc"):
             gerador = ogcapi_dgt(f, folga)
         elif esperas_dgt >= 3:
