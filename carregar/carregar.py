@@ -676,6 +676,8 @@ def carregar(chave, cfg, municipios, cfgs):
 
 
 def main():
+    if sys.argv[1:] == ["explorar"]:  # temporário
+        import runpy; runpy.run_path(str(RAIZ / "carregar" / "explorar.py")); return
     cfgs = json.loads((RAIZ / "carregar" / "fontes.json").read_text())
     municipios = json.loads((RAIZ / "dados" / "municipios.json").read_text())
     escolhidos = sys.argv[1:] or [c for c in cfgs if not c.startswith("_")]
