@@ -59,10 +59,10 @@ def pedir(url, params=None, tentativas=2):
             raise TimeoutError(f"mais de {TEMPO_FONTE // 60} min sem terminar")
         try:
             r = sessao.get(url, params=params, timeout=ESPERA)
-            if r.status_code == 429 and esperas < 6:
+            if r.status_code == 429 and esperas < 10:
                 # Demasiados pedidos (vários concelhos ao mesmo tempo): espera o que o servidor pedir e repete.
                 esperas += 1
-                time.sleep(min(int(r.headers.get("Retry-After") or 0) or 20 * esperas, 120))
+                time.sleep(min(int(r.headers.get("Retry-After") or 0) or 30 * esperas, 300))
                 continue
             r.raise_for_status()
             return r
@@ -272,6 +272,8 @@ def ogcapi_dgt(f, limite):
             offset += len(j["features"])
             url = next((l["href"] for l in j.get("links") or [] if l.get("rel") == "next"), None) if j["features"] else None
             params = None
+            if url:
+                time.sleep(1)  # a OGC API limita os pedidos por minuto: com 5 concelhos em paralelo, a última carta (CRUS) dava 429
         for el in lote:
             chave = (col, el.get("id")) if el.get("id") is not None else None
             if chave:
