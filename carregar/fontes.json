@@ -320,7 +320,8 @@
       "entidade": "Câmara municipal",
       "descricao": "Classificação e qualificação do solo (PDM, carta CRUS da DGT)",
       "origem": "DGT (CRUS, OGC API)",
-      "por_dtcc": true
+      "por_dtcc": true,
+      "pagina": 100
     }
   ],
   "_ren": {

@@ -264,7 +264,7 @@ def ogcapi_dgt(f, limite):
         x0, y0, x1, y1 = caixa
         if not limite.intersects(box(x0, y0, x1, y1)):
             return
-        url, params = OGCAPI.format(col), {"f": "json", "limit": 500, "bbox": f"{x0},{y0},{x1},{y1}", **filtro}
+        url, params = OGCAPI.format(col), {"f": "json", "limit": f.get("pagina", 500), "bbox": f"{x0},{y0},{x1},{y1}", **filtro}
         lote, offset = [], 0
         while url:
             j = json_ou_erro(pedir(url, params))
