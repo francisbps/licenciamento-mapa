@@ -1578,7 +1578,22 @@ window.I18N_EN = {
 "Plano de pormenor": "Detailed plan (plano de pormenor)",
 "Plano de urbanização": "Urbanisation plan (plano de urbanização)",
 "Ainda não temos o ordenamento do PDM guardado para este concelho.": "We do not yet have this municipality's PDM zoning stored.",
-"Nenhum plano de pormenor, plano de urbanização ou loteamento registado neste ponto.": "No detailed plan, urbanisation plan or subdivision recorded at this point."
+"Nenhum plano de pormenor, plano de urbanização ou loteamento registado neste ponto.": "No detailed plan, urbanisation plan or subdivision recorded at this point.",
+"Zonas de proteção às infraestruturas e restrições a fundações sobre túneis. Obras com caves, escavação ou fundações profundas podem exigir estudo de impacte nos túneis e estações.": "Infrastructure protection zones and restrictions on foundations over tunnels. Works with basements, excavation or deep foundations may require an impact study on the tunnels and stations.",
+"Bem da Carta Municipal do Património (inventário do PDM)": "Listed in the Municipal Heritage Charter (PDM inventory)",
+"Câmara municipal (serviços de património)": "Municipal council (heritage department)",
+"O regulamento do PDM define o que se conserva: fachadas, elementos singulares, logradouro ou o conjunto. A câmara aprecia a obra com os seus serviços de património.": "The PDM regulation sets what must be kept: façades, singular features, the back garden or the whole ensemble. The council assesses the works with its heritage department.",
+"Regulamento do PDM (em Lisboa, artigos 26.º a 31.º e Anexo III)": "PDM regulation (in Lisbon, articles 26 to 31 and Annex III)",
+"O imóvel faz parte da Carta Municipal do Património (PDM). O regulamento do PDM diz o que se conserva, por exemplo fachadas a manter, e a câmara aprecia a obra com os seus serviços de património. Veja a ficha do bem.": "The building is listed in the Municipal Heritage Charter (PDM). The PDM regulation says what must be kept, for example façades, and the council assesses the works with its heritage department. Check the listing sheet.",
+"O local está na zona de proteção do Metro. Obras com caves, escavação ou fundações profundas têm parecer do Metropolitano, que pode pedir os projetos de estruturas e de escavação e um estudo de impacte nos túneis e estações.": "The site is in the Metro protection zone. Works with basements, excavation or deep foundations need an opinion from the Metro operator, which may ask for the structural and excavation designs and an impact study on the tunnels and stations.",
+"Se a câmara considerar a obra de impacte relevante ou semelhante a loteamento (o regulamento municipal define os limites, em regra pela área de construção ou pelo número de fogos), há cedências de terreno para espaços verdes, equipamentos e vias, ou uma compensação em dinheiro ou em espécie (art. 44.º, n.º 6). Em Lisboa veja o RMUEL. Combine isto cedo com a câmara: é muitas vezes o que mais atrasa o processo.": "If the council considers the works to have a significant impact or to be similar to a subdivision (the municipal regulation sets the thresholds, usually by floor area or number of dwellings), land must be handed over for green spaces, facilities and roads, or compensation paid in cash or in kind (art. 44.º, n.º 6). In Lisbon, see the RMUEL. Agree this with the council early: it is often what delays the process most.",
+"Zona de proteção do Metro (linhas existentes e em construção)": "Metro protection zone (existing lines and lines under construction)",
+"Zona de proteção do Metro (linhas em estudo)": "Metro protection zone (planned lines)",
+"Carta Municipal do Património: imóvel": "Municipal Heritage Charter: building",
+"Carta Municipal do Património: conjunto arquitetónico": "Municipal Heritage Charter: architectural ensemble",
+"Carta Municipal do Património: objeto singular ou loja histórica": "Municipal Heritage Charter: singular feature or historic shop",
+"Carta Municipal do Património: logradouro": "Municipal Heritage Charter: back garden",
+"Carta Municipal do Património: património paisagístico": "Municipal Heritage Charter: landscape heritage"
 },
 "h": {
 "A sua obra precisa de licença? <em>Saiba o que fazer.</em>": "Does your project need a licence? <em>Find out what to do.</em>",

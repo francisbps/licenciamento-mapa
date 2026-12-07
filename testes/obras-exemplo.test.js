@@ -1,6 +1,7 @@
 // Obras-exemplo com a resposta certa conhecida. Corre com: node testes/obras-exemplo.test.js
 // Cada exemplo diz o tipo de obra, as respostas e o que a app tem de concluir:
 // o procedimento (p) e um artigo que tem de aparecer na base legal (ref).
+// Opcional: avisos (lista de palavras que têm de aparecer nos avisos do resultado).
 // Procedimentos: isento, isentoTermo, cp (comunicação prévia), cpPrazo, cpUtil, lic (licença), pedido.
 // Quando a lei mudar, corrija aqui a resposta certa primeiro e depois a regra em regras.js.
 const path = require("path");
@@ -42,6 +43,11 @@ const EXEMPLOS = [
   { nome: "Conservar um imóvel classificado", s: { tipoSel: "conservacao", q: { predio: "edificio", onde: "interior", classificado: "sim" } }, p: "isento", ref: "art. 6.º, n.º 1, al. k)" },
   { nome: "Anexo pequeno na zona de proteção de um monumento", s: { tipoSel: "anexo", q: { predio: "moradia", anexoArea: "ate10", classificado: "zp" } }, p: "lic", ref: "art. 4.º, n.º 2, al. d)" },
   { nome: "Janelas iguais na zona de proteção de um monumento", s: { tipoSel: "vaos", q: { predio: "apartamento", vaosIgual: "sim", classificado: "zp" } }, p: "isento", ref: "art. 6.º-A, n.º 1, al. j)" },
+  // Casos reais (processos públicos)
+  // Av. Fontes Pereira de Melo 18-28, Lisboa (proc. e-EDI/2021/385): reabilitação de 3 prédios com fachadas a manter (Carta Municipal
+  // do Património 44.24) e 2 prédios novos de 6 e 7 pisos, junto ao Palácio Sotto Mayor (em vias de classificação) e ao Metro de Picoas.
+  // No processo: licença, pareceres da DGPC e do Metropolitano, e compensação por impacte relevante.
+  { nome: "Caso real: prédios dos graffiti, Av. Fontes Pereira de Melo (Lisboa)", s: { tipoSel: "ampliacao", condMapa: ["pat", "aero", "metro_ligeiro", "carta_patrimonio"], doMapa: true, q: { predio: "edificio", loteamento: "nao", zuc: "sim", cercea: "nao", pisos: "8", classificado: "zp" } }, p: "lic", ref: "art. 4.º, n.º 2, al. d)", avisos: ["Património Cultural", "Metro", "Carta Municipal do Património", "art. 44.º, n.º 6"] },
 ];
 
 let falhas = 0;
@@ -50,10 +56,11 @@ for (const ex of EXEMPLOS) {
   R.sync(s);
   const r = R.decide(s);
   const okP = r.p === ex.p, okRef = r.refs.some((x) => x.includes(ex.ref));
-  if (okP && okRef) console.log(`ok    ${ex.nome}`);
+  const faltam = (ex.avisos || []).filter((t) => !r.alerts.some((a) => a.t.includes(t)));
+  if (okP && okRef && !faltam.length) console.log(`ok    ${ex.nome}`);
   else {
     falhas++;
-    console.log(`FALHA ${ex.nome}\n      esperado: ${ex.p} com "${ex.ref}"\n      obtido:   ${r.p} com ${JSON.stringify(r.refs)}`);
+    console.log(`FALHA ${ex.nome}\n      esperado: ${ex.p} com "${ex.ref}"\n      obtido:   ${r.p} com ${JSON.stringify(r.refs)}${faltam.length ? `\n      avisos em falta: ${faltam.join(", ")}` : ""}`);
   }
 }
 console.log(`\n${EXEMPLOS.length - falhas} de ${EXEMPLOS.length} obras-exemplo certas.`);

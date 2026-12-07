@@ -207,7 +207,8 @@
    "elementos": 0,
    "atualizado": "2026-12-06T23:49:21+00:00",
    "erro": null,
-   "ladrilhos": null
+   "ladrilhos": null,
+   "classe": "faixas? de gest|mosaicos de gest"
   },
   "DGT_RRN": {
    "origem": "DGT (SNIT, SRUP, OGC API)",
