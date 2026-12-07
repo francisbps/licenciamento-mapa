@@ -433,7 +433,7 @@ html.embed aside > div:first-child { padding-top: 0; }
       if (!ordem.tem) h += `<p class="note">Ainda não temos o ordenamento do PDM guardado para este concelho.</p>`;
       else {
         h += ordem.linhas.map(linhaO).join("");
-        if (!ordem.planos) h += `<p class="note">Nenhum plano de pormenor, plano de urbanização ou loteamento registado neste ponto.</p>`;
+        if (ordem.temPlanos && !ordem.planos) h += `<p class="note">Nenhum plano de pormenor, plano de urbanização ou loteamento registado neste ponto.</p>`;
       }
     }
     $("res").innerHTML = h;
@@ -444,13 +444,14 @@ html.embed aside > div:first-child { padding-top: 0; }
   function ordenamento(dl, lat, lng) {
     const fs = Object.entries(dl.fontes).filter(([, v]) => v.ordenamento);
     const t = (f) => (dl.fontes[f] && dl.fontes[f].elementos ? tocados(dl.fontes[f], lat, lng) : []).map((e) => (e.p && e.p.atributos) || {});
-    const art = (a) => (a.ART_RPDM ? `Regulamento do PDM, art. ${a.ART_RPDM}` : "");
+    const art = (a) => (a.ART_RPDM ? `Regulamento do PDM: ${String(a.ART_RPDM).replace(/^Artigos?\s+/i, (m) => /s\s/i.test(m) ? "artigos " : "artigo ")}` : "");
     const data = (x) => String(x || "").slice(0, 10);
+    const cat = (a) => (/^n[ãa]o atribu/i.test(a.categoria_2021 || "") ? "" : a.categoria_2021);
     const linhas = [];
     const qual = t("ORD_QUALIFICACAO");
     qual.forEach((a) => linhas.push({ tipo: "Qualificação do solo", nome: a.NOME || a.INFOPDM || "", d: art(a) }));
-    if (!qual.length) t("DGT_CRUS").forEach((a) => linhas.push({ tipo: "Qualificação do solo", nome: [a.classe_2021, a.categoria_2021 || a.designacao_no_plano].filter(Boolean).join(" · "),
-      d: a.designacao_no_plano && a.categoria_2021 ? `No plano: ${a.designacao_no_plano}` : "",
+    if (!qual.length) t("DGT_CRUS").forEach((a) => linhas.push({ tipo: "Qualificação do solo", nome: [a.classe_2021, cat(a) || (a.classe_2021 ? "" : a.designacao_no_plano)].filter(Boolean).join(" · "),
+      d: a.designacao_no_plano && cat(a) ? `No plano: ${a.designacao_no_plano}` : a.designacao_no_plano && a.classe_2021 ? `No plano: ${a.designacao_no_plano}` : "",
       nota: `Carta CRUS da DGT${a.data_pub_origem ? ", PDM de " + data(a.data_pub_origem) : ""}: pode não refletir a última alteração do PDM. Confirme na câmara.` }));
     t("ORD_INUNDACOES").forEach((a) => linhas.push({ tipo: "Vulnerabilidade às inundações", nome: a.VULNERABIL || "", d: art(a) }));
     let planos = 0;
@@ -458,7 +459,7 @@ html.embed aside > div:first-child { padding-top: 0; }
       planos++; linhas.push({ tipo, nome: a.NOME || a.LABEL || "", d: [a.ESTADO, a.PUBLICACAO].filter(Boolean).join(" · ") });
     }));
     t("ORD_LOTEAMENTOS").forEach((a) => { planos++; linhas.push({ tipo: "Loteamento", nome: a.NOME || "", d: [a.LOCAL, a.FREGUESIA].filter(Boolean).join(" · ") }); });
-    return { tem: fs.length > 0, planos, linhas: linhas.filter((x) => x.nome) };
+    return { tem: fs.length > 0, temPlanos: fs.some(([f]) => /^ORD_(PP|PU|LOTEAMENTOS)$/.test(f)), planos, linhas: linhas.filter((x) => x.nome) };
   }
 
   async function analisar(lat, lng, concelhoP) {
