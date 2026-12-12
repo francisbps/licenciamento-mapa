@@ -47,6 +47,8 @@ const EXEMPLOS = [
   // Av. Fontes Pereira de Melo 18-28, Lisboa (proc. e-EDI/2021/385): reabilitação de 3 prédios com fachadas a manter (Carta Municipal
   // do Património 44.24) e 2 prédios novos de 6 e 7 pisos, junto ao Palácio Sotto Mayor (em vias de classificação) e ao Metro de Picoas.
   // No processo: licença, pareceres da DGPC e do Metropolitano, e compensação por impacte relevante.
+  { nome: "Caso real: antiga Tabaqueira, Marvila (Lisboa), com PIP condicionado", s: { tipoSel: "nova", concelho: "Lisboa", condMapa: ["militar", "aero", "pdm_consolidar"], doMapa: true, q: { pip: "cond", loteamento: "nao", zuc: "nao", pisos: "8", classificado: "nao", demolirExist: "sim", devoluto: "sim" } }, p: "lic", ref: "art. 4.º, n.º 2, al. h)", avisos: ["PIP condicionado", "a consolidar", "cota máxima", "art. 81.º", "intimar", "reunião de Câmara"] },
+  { nome: "Construção nova com PIP completo (art. 14.º, n.º 2) fica isenta", s: { tipoSel: "nova", q: { pip: "sim", classificado: "nao" } }, p: "isento", ref: "art. 17.º, n.º 2" },
   { nome: "Caso real: prédios dos graffiti, Av. Fontes Pereira de Melo (Lisboa)", s: { tipoSel: "ampliacao", condMapa: ["pat", "aero", "metro_ligeiro", "carta_patrimonio"], doMapa: true, q: { predio: "edificio", loteamento: "nao", zuc: "sim", cercea: "nao", pisos: "8", classificado: "zp" } }, p: "lic", ref: "art. 4.º, n.º 2, al. d)", avisos: ["Património Cultural", "Metro", "Carta Municipal do Património", "art. 44.º, n.º 6"] },
 ];
 

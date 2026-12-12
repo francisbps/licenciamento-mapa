@@ -1002,6 +1002,17 @@ details.gd summary .count { font-family: var(--f-mono); font-weight: 400; color:
     add(A, "Ficha estatística (INE)", "");
     add(A, "Estimativa do custo e calendarização da obra", "");
     if (q.prot === "cl") add(A, "Relatório prévio de obra em património", "Exigido para imóveis classificados (DL 140/2009).");
+    // Obras grandes (caso real da antiga Tabaqueira, Marvila): o que a câmara costuma pedir além do básico.
+    const grande = ["nova", "ampliacao", "reconstrucao", "usoObras", "loteamento"].includes(s.tipo) && parseInt(q.pisos, 10) >= 5;
+    if (q.pip === "cond") add(A, "Resposta a cada condição do PIP", "Na memória descritiva, ponto por ponto, com os elementos que o PIP pediu.");
+    if (q.demolirExist === "sim") add(A, "Levantamento do existente e planta de demolições", "Com áreas e volumes do que se demole. A demolição vai no mesmo pedido.");
+    if (grande || s.tipo === "loteamento") {
+      add(A, "Certidão do registo com a área certa do terreno", "Se a área medida no levantamento for diferente da do registo, corrija o registo antes: a câmara usa a área registada.");
+      add(A, "Estudo de tráfego e de estacionamento", "Pedido quase sempre em obras grandes; em Lisboa é apreciado pela mobilidade.");
+      add(A, "Estudo de enquadramento e impacte visual", "Fotomontagens a partir das vistas principais, sobretudo em frentes de rio ou junto a património.");
+      add(A, "Projeto das obras de urbanização ou de espaço público", "Quando a obra muda arruamentos, passeios ou redes à volta do terreno.");
+      add(A, "Quadro de cedências ou de compensações", "Áreas a ceder para verde, equipamentos e vias, ou proposta de compensação (art. 44.º, n.º 6).");
+    }
     const E = "Especialidades";
     add(E, "Estabilidade", "Se mexer na estrutura ou for construção nova.");
     add(E, "Redes de águas e esgotos e águas pluviais", "");
