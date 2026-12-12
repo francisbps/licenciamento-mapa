@@ -173,7 +173,8 @@
       "descricao": "Gestão de fogos rurais (faixas de gestão de combustível, rede viária florestal, pontos de água)",
       "origem": "DGT (SNIT, SRUP, OGC API)",
       "app": "incendio",
-      "entidade": "ICNF, I.P. e AGIF"
+      "entidade": "ICNF, I.P. e AGIF",
+      "classe": "faixas? de gest|mosaicos de gest"
     },
     {
       "fonte": "DGT_RRN",

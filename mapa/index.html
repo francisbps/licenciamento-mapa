@@ -421,7 +421,7 @@ html.embed aside > div:first-child { padding-top: 0; }
     else {
       const m = muni.m;
       if (muni.data) h += `<p class="note">Dados guardados no site, atualizados em ${esc(dataCurta(muni.data))}.</p>`;
-      if (muni.estado === "ok") h += muni.hits.length ? muni.hits.map((x) => `<div class="row"><span class="sw" style="background:var(--red)"></span><div><b>${esc(x.nome)}</b>${x.documento ? `<span class="d">${esc([x.entidade, x.documento].filter(Boolean).join(" · "))}</span>` : ""}</div><span class="tag sim">abrangido</span></div>`).join("") : `<p class="note">${muni.data ? "A planta de condicionantes" : "O serviço da câmara"} não mostra condicionantes neste ponto.</p>`;
+      if (muni.estado === "ok") h += muni.hits.length ? muni.hits.map((x) => `<div class="row"><span class="sw" style="background:var(--red)"></span><div><b>${esc(x.nome)}</b>${x.documento ? `<span class="d">${esc([x.entidade, x.documento].filter(Boolean).join(" · "))}</span>` : ""}${x.nota ? `<span class="d">${esc(x.nota)}</span>` : ""}</div><span class="tag sim">abrangido</span></div>`).join("") : `<p class="note">${muni.data ? "A planta de condicionantes" : "O serviço da câmara"} não mostra condicionantes neste ponto.</p>`;
       else if (muni.estado === "erro") h += `<p class="note">O serviço da câmara não respondeu.</p>`;
       else h += `<p class="note">Ainda não temos a planta de condicionantes desta câmara guardada no site. Servidões como aeroportos, aquedutos, estradas, linhas elétricas ou cemitérios só aparecem na planta de condicionantes do PDM: confirme lá.</p>`;
       const links = [m && m.condicionantes && `<a href="${esc(m.condicionantes)}" target="_blank" rel="noopener">Planta de condicionantes</a>`, m && m.geoportal && `<a href="${esc(m.geoportal)}" target="_blank" rel="noopener">Geoportal da câmara</a>`, `<a href="https://snit-mais.dgterritorio.gov.pt/portalsnit/" target="_blank" rel="noopener">PDM no SNIT (DGT)</a>`].filter(Boolean);
@@ -500,13 +500,20 @@ html.embed aside > div:first-child { padding-top: 0; }
             const n = e.p.nome;
             return !n || n === v.descricao ? v.descricao : generica ? n : `${v.descricao} (${n})`;
           }))] : [v.descricao];
-          nomes.forEach((nome) => hits.push({ nome, k: v.app || chaveDe(nome || "") || chaveDe(v.descricao || ""), origem: v.origem, entidade: v.entidade, documento: v.documento }));
+          // Condição escrita na planta (ex.: servidão aeronáutica "se a cota máxima ... for igual ou superior a 145m").
+          const nota = [...new Set(t.map((e) => e.p && e.p.atributos && e.p.atributos.CONDICIONA).filter((x) => x && /cota/i.test(x)))].join(" ");
+          nomes.forEach((nome, i) => hits.push({ nome, k: v.app || chaveDe(nome || "") || chaveDe(v.descricao || ""), origem: v.origem, entidade: v.entidade, documento: v.documento, nota: i ? "" : nota }));
         });
         r = { m: (await municipios())[norm(concelho)] || null, hits, estado: "ok", data: dl.indice.gerado };
       } else r = { m: (await municipios())[norm(concelho)] || null, hits: [], estado: "sem" };
       if (g !== ger) return; muni = r; r.hits.forEach((x) => { if (x.k) achados[x.k] = true; }); renderRes();
     })();
-    if (dl) { ordem = ordenamento(dl, lat, lng); renderRes(); }
+    if (dl) {
+      ordem = ordenamento(dl, lat, lng);
+      // Solo "a consolidar" no PDM: a app avisa que a obra isolada é a exceção (unidade de execução, PP ou loteamento).
+      if (ordem.linhas.some((x) => x.tipo === "Qualificação do solo" && /a consolidar/i.test(x.nome))) achados.pdm_consolidar = true;
+      renderRes();
+    }
     await Promise.all([nac, mun]);
     if (g === ger) atualizarCTA();
   }
