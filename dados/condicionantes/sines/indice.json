@@ -1,6 +1,6 @@
 {
  "concelho": "sines",
- "gerado": "2026-12-07T00:16:41+00:00",
+ "gerado": "2026-12-07T14:40:53+00:00",
  "fontes": {
   "DGT_REN": {
    "origem": "DGT (SNIT, SRUP)",
@@ -10,7 +10,7 @@
    "ficheiro": "DGT_REN.geojson",
    "ok": true,
    "elementos": 5,
-   "atualizado": "2026-12-06T23:40:37+00:00",
+   "atualizado": "2026-12-07T14:00:21+00:00",
    "erro": null,
    "ladrilhos": null
   },
@@ -22,7 +22,7 @@
    "ficheiro": "PC_CLASSIFICADO.geojson",
    "ok": true,
    "elementos": 16,
-   "atualizado": "2026-12-06T23:41:55+00:00",
+   "atualizado": "2026-12-07T14:02:40+00:00",
    "erro": null,
    "ladrilhos": null
   },
@@ -34,7 +34,7 @@
    "ficheiro": "PC_RESTRICOES.geojson",
    "ok": true,
    "elementos": 2,
-   "atualizado": "2026-12-06T23:41:56+00:00",
+   "atualizado": "2026-12-07T14:02:41+00:00",
    "erro": null,
    "ladrilhos": null
   },
@@ -47,7 +47,7 @@
    "ficheiro": "PC_ARQ.geojson",
    "ok": true,
    "elementos": 66,
-   "atualizado": "2026-12-06T23:41:56+00:00",
+   "atualizado": "2026-12-07T14:02:41+00:00",
    "erro": null,
    "ladrilhos": null
   },
@@ -59,7 +59,7 @@
    "ficheiro": "ICNF_SIC.geojson",
    "ok": true,
    "elementos": 2,
-   "atualizado": "2026-12-06T23:41:57+00:00",
+   "atualizado": "2026-12-07T14:02:41+00:00",
    "erro": null,
    "ladrilhos": null
   },
@@ -71,7 +71,7 @@
    "ficheiro": "DGT_RAN.geojson",
    "ok": true,
    "elementos": 2,
-   "atualizado": "2026-12-06T23:41:59+00:00",
+   "atualizado": "2026-12-07T14:02:44+00:00",
    "erro": null,
    "ladrilhos": null
   },
@@ -83,7 +83,7 @@
    "ficheiro": "DGT_AP.geojson",
    "ok": true,
    "elementos": 3,
-   "atualizado": "2026-12-06T23:42:00+00:00",
+   "atualizado": "2026-12-07T14:02:46+00:00",
    "erro": null,
    "ladrilhos": null
   },
@@ -95,7 +95,7 @@
    "ficheiro": "DGT_AIP.geojson",
    "ok": true,
    "elementos": 0,
-   "atualizado": "2026-12-06T23:42:01+00:00",
+   "atualizado": "2026-12-07T14:02:46+00:00",
    "erro": null,
    "ladrilhos": null
   },
@@ -107,7 +107,7 @@
    "ficheiro": "DGT_MG.geojson",
    "ok": true,
    "elementos": 22,
-   "atualizado": "2026-12-06T23:42:01+00:00",
+   "atualizado": "2026-12-07T14:02:46+00:00",
    "erro": null,
    "ladrilhos": null
   },
@@ -119,7 +119,7 @@
    "ficheiro": "DGT_AA.geojson",
    "ok": true,
    "elementos": 0,
-   "atualizado": "2026-12-06T23:42:01+00:00",
+   "atualizado": "2026-12-07T14:02:46+00:00",
    "erro": null,
    "ladrilhos": null
   },
@@ -131,7 +131,7 @@
    "ficheiro": "DGT_AAPC.geojson",
    "ok": true,
    "elementos": 2,
-   "atualizado": "2026-12-06T23:42:01+00:00",
+   "atualizado": "2026-12-07T14:02:47+00:00",
    "erro": null,
    "ladrilhos": null
   },
@@ -143,7 +143,7 @@
    "ficheiro": "DGT_CASAP.geojson",
    "ok": true,
    "elementos": 4,
-   "atualizado": "2026-12-06T23:42:01+00:00",
+   "atualizado": "2026-12-07T14:02:47+00:00",
    "erro": null,
    "ladrilhos": null
   },
@@ -155,7 +155,7 @@
    "ficheiro": "DGT_DN.geojson",
    "ok": true,
    "elementos": 0,
-   "atualizado": "2026-12-06T23:42:02+00:00",
+   "atualizado": "2026-12-07T14:02:47+00:00",
    "erro": null,
    "ladrilhos": null
   },
@@ -167,7 +167,7 @@
    "ficheiro": "DGT_ZPE.geojson",
    "ok": true,
    "elementos": 2,
-   "atualizado": "2026-12-06T23:42:02+00:00",
+   "atualizado": "2026-12-07T14:02:47+00:00",
    "erro": null,
    "ladrilhos": null
   },
@@ -179,7 +179,7 @@
    "ficheiro": "DGT_ZEC.geojson",
    "ok": true,
    "elementos": 2,
-   "atualizado": "2026-12-06T23:42:02+00:00",
+   "atualizado": "2026-12-07T14:02:48+00:00",
    "erro": null,
    "ladrilhos": null
   },
@@ -193,9 +193,9 @@
    "ok": true,
    "elementos": 170,
    "atualizado": "2026-11-16T20:01:14+00:00",
-   "erro": "429 Client Error: Too Many Requests for url: https://ogcapi.dgterritorio.gov.pt/collections/srup_perigosidade_inc_rural/items?f=json&offset=1000&limit=500&bbox=-8.892550796409319,37.80294763346669,-8.679436480631537,38.05129487921762",
+   "erro": "mais de 15 min sem terminar",
    "ladrilhos": null,
-   "tentativa": "2026-12-06T23:49:20+00:00"
+   "tentativa": "2026-12-07T14:21:22+00:00"
   },
   "DGT_SGIFR": {
    "origem": "DGT (SNIT, SRUP, OGC API)",
@@ -205,7 +205,7 @@
    "ficheiro": "DGT_SGIFR.geojson",
    "ok": true,
    "elementos": 0,
-   "atualizado": "2026-12-06T23:49:21+00:00",
+   "atualizado": "2026-12-07T14:21:23+00:00",
    "erro": null,
    "ladrilhos": null,
    "classe": "faixas? de gest|mosaicos de gest"
@@ -218,7 +218,7 @@
    "ficheiro": "DGT_RRN.geojson",
    "ok": true,
    "elementos": 19,
-   "atualizado": "2026-12-06T23:49:23+00:00",
+   "atualizado": "2026-12-07T14:21:24+00:00",
    "erro": null,
    "ladrilhos": null
   },
@@ -230,7 +230,7 @@
    "ficheiro": "DGT_RFN.geojson",
    "ok": true,
    "elementos": 16,
-   "atualizado": "2026-12-06T23:49:23+00:00",
+   "atualizado": "2026-12-07T14:21:25+00:00",
    "erro": null,
    "ladrilhos": null
   },
@@ -242,7 +242,7 @@
    "ficheiro": "DGT_RE.geojson",
    "ok": true,
    "elementos": 45,
-   "atualizado": "2026-12-06T23:49:24+00:00",
+   "atualizado": "2026-12-07T14:21:25+00:00",
    "erro": null,
    "ladrilhos": null
   },
@@ -254,7 +254,7 @@
    "ficheiro": "APA_INUND.geojson",
    "ok": true,
    "elementos": 0,
-   "atualizado": "2026-12-06T23:49:29+00:00",
+   "atualizado": "2026-12-07T14:21:27+00:00",
    "erro": null,
    "ladrilhos": null
   },
@@ -266,7 +266,7 @@
    "ficheiro": "APA_POC_GALG.geojson",
    "ok": true,
    "elementos": 2,
-   "atualizado": "2026-12-06T23:49:33+00:00",
+   "atualizado": "2026-12-07T14:21:28+00:00",
    "erro": null,
    "ladrilhos": null
   },
@@ -278,7 +278,7 @@
    "ficheiro": "APA_POC_EROS.geojson",
    "ok": true,
    "elementos": 2,
-   "atualizado": "2026-12-06T23:49:35+00:00",
+   "atualizado": "2026-12-07T14:21:28+00:00",
    "erro": null,
    "ladrilhos": null
   },
@@ -290,7 +290,7 @@
    "ficheiro": "ICNF_RF.geojson",
    "ok": true,
    "elementos": 0,
-   "atualizado": "2026-12-06T23:49:36+00:00",
+   "atualizado": "2026-12-07T14:21:29+00:00",
    "erro": null,
    "ladrilhos": null
   },
@@ -302,10 +302,9 @@
    "ficheiro": "DGT_DPH.geojson",
    "ok": true,
    "elementos": 0,
-   "atualizado": "2026-11-16T20:01:59+00:00",
-   "erro": "mais de 15 min sem terminar",
-   "ladrilhos": null,
-   "tentativa": "2026-12-07T00:06:14+00:00"
+   "atualizado": "2026-12-07T14:21:45+00:00",
+   "erro": null,
+   "ladrilhos": null
   },
   "DGT_IC": {
    "origem": "DGT (SNIT, SRUP)",
@@ -313,8 +312,8 @@
    "app": "pat",
    "entidade": "Património Cultural, I.P.",
    "ok": false,
-   "tentativa": "2026-12-07T00:11:25+00:00",
-   "erro": "HTTPSConnectionPool(host='servicos.dgterritorio.pt', port=443): Read timed out. (read timeout=150)"
+   "tentativa": "2026-12-07T14:36:48+00:00",
+   "erro": "mais de 15 min sem terminar"
   },
   "DGT_EIP": {
    "origem": "DGT (SNIT, SRUP)",
@@ -324,10 +323,9 @@
    "ficheiro": "DGT_EIP.geojson",
    "ok": true,
    "elementos": 0,
-   "atualizado": "2026-11-16T20:18:49+00:00",
-   "erro": "HTTPSConnectionPool(host='servicos.dgterritorio.pt', port=443): Read timed out. (read timeout=150)",
-   "ladrilhos": null,
-   "tentativa": "2026-12-07T00:16:37+00:00"
+   "atualizado": "2026-12-07T14:37:05+00:00",
+   "erro": null,
+   "ladrilhos": null
   },
   "DGT_GO": {
    "origem": "DGT (SNIT, SRUP)",
@@ -337,10 +335,9 @@
    "ficheiro": "DGT_GO.geojson",
    "ok": true,
    "elementos": 3,
-   "atualizado": "2026-11-16T20:20:33+00:00",
-   "erro": "DGT sem resposta nesta execução",
-   "ladrilhos": null,
-   "tentativa": "2026-12-07T00:16:37+00:00"
+   "atualizado": "2026-12-07T14:37:18+00:00",
+   "erro": null,
+   "ladrilhos": null
   },
   "DGT_TC": {
    "origem": "DGT (SNIT, SRUP)",
@@ -350,10 +347,9 @@
    "ficheiro": "DGT_TC.geojson",
    "ok": true,
    "elementos": 9,
-   "atualizado": "2026-11-16T20:25:08+00:00",
-   "erro": "DGT sem resposta nesta execução",
-   "ladrilhos": null,
-   "tentativa": "2026-12-07T00:16:37+00:00"
+   "atualizado": "2026-12-07T14:38:03+00:00",
+   "erro": null,
+   "ladrilhos": null
   },
   "DGT_IPE": {
    "origem": "DGT (SNIT, SRUP)",
@@ -363,10 +359,9 @@
    "ficheiro": "DGT_IPE.geojson",
    "ok": true,
    "elementos": 0,
-   "atualizado": "2026-11-16T20:25:50+00:00",
-   "erro": "DGT sem resposta nesta execução",
-   "ladrilhos": null,
-   "tentativa": "2026-12-07T00:16:37+00:00"
+   "atualizado": "2026-12-07T14:38:32+00:00",
+   "erro": null,
+   "ladrilhos": null
   },
   "DGT_EPTM": {
    "origem": "DGT (SNIT, SRUP)",
@@ -376,10 +371,9 @@
    "ficheiro": "DGT_EPTM.geojson",
    "ok": true,
    "elementos": 0,
-   "atualizado": "2026-11-16T20:26:14+00:00",
-   "erro": "DGT sem resposta nesta execução",
-   "ladrilhos": null,
-   "tentativa": "2026-12-07T00:16:37+00:00"
+   "atualizado": "2026-12-07T14:38:51+00:00",
+   "erro": null,
+   "ladrilhos": null
   },
   "DGT_IA": {
    "origem": "DGT (SNIT, SRUP)",
@@ -389,10 +383,9 @@
    "ficheiro": "DGT_IA.geojson",
    "ok": true,
    "elementos": 2,
-   "atualizado": "2026-11-16T20:26:46+00:00",
-   "erro": "DGT sem resposta nesta execução",
-   "ladrilhos": null,
-   "tentativa": "2026-12-07T00:16:37+00:00"
+   "atualizado": "2026-12-07T14:39:14+00:00",
+   "erro": null,
+   "ladrilhos": null
   },
   "DGT_OAH": {
    "origem": "DGT (SNIT, SRUP)",
@@ -402,10 +395,9 @@
    "ficheiro": "DGT_OAH.geojson",
    "ok": true,
    "elementos": 0,
-   "atualizado": "2026-11-16T20:27:19+00:00",
-   "erro": "DGT sem resposta nesta execução",
-   "ladrilhos": null,
-   "tentativa": "2026-12-07T00:16:37+00:00"
+   "atualizado": "2026-12-07T14:39:41+00:00",
+   "erro": null,
+   "ladrilhos": null
   },
   "DGT_EAF": {
    "origem": "DGT (SNIT, SRUP)",
@@ -413,8 +405,8 @@
    "app": "sobreiro_azinheira",
    "entidade": "ICNF, I.P. / DRAP",
    "ok": false,
-   "tentativa": "2026-12-07T00:16:37+00:00",
-   "erro": "DGT sem resposta nesta execução"
+   "tentativa": "2026-12-07T14:39:56+00:00",
+   "erro": "500 Server Error: Internal Server Error for url: https://servicos.dgterritorio.pt/SDISNITWFSSRUP_EAF_PT1/WFService.aspx?service=WFS&version=2.0.0&request=GetCapabilities"
   },
   "DGT_RG": {
    "origem": "DGT (SNIT, SRUP)",
@@ -424,10 +416,9 @@
    "ficheiro": "DGT_RG.geojson",
    "ok": true,
    "elementos": 0,
-   "atualizado": "2026-11-16T20:28:52+00:00",
-   "erro": "DGT sem resposta nesta execução",
-   "ladrilhos": null,
-   "tentativa": "2026-12-07T00:16:37+00:00"
+   "atualizado": "2026-12-07T14:40:51+00:00",
+   "erro": null,
+   "ladrilhos": null
   },
   "DGT_CRUS": {
    "origem": "DGT (CRUS, OGC API)",
@@ -437,8 +428,8 @@
    "ordenamento": true,
    "ficheiro": "DGT_CRUS.geojson",
    "ok": true,
-   "elementos": 227,
-   "atualizado": "2026-12-07T00:16:41+00:00",
+   "elementos": 194,
+   "atualizado": "2026-12-07T14:40:53+00:00",
    "erro": null,
    "ladrilhos": null
   }
