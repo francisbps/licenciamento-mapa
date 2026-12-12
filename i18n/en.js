@@ -1673,6 +1673,8 @@ window.I18N_EN = {
 "Plano de urbanização": "Urbanisation plan (plano de urbanização)",
 "Ainda não temos o ordenamento do PDM guardado para este concelho.": "We do not yet have this municipality's PDM zoning stored.",
 "Nenhum plano de pormenor, plano de urbanização ou loteamento registado neste ponto.": "No detailed plan, urbanisation plan or subdivision recorded at this point.",
+"Unidade operativa de planeamento e gestão": "Planning and management unit (UOPG)",
+"Zonamento acústico": "Noise zoning",
 "Zonas de proteção às infraestruturas e restrições a fundações sobre túneis. Obras com caves, escavação ou fundações profundas podem exigir estudo de impacte nos túneis e estações.": "Infrastructure protection zones and restrictions on foundations over tunnels. Works with basements, excavation or deep foundations may require an impact study on the tunnels and stations.",
 "Bem da Carta Municipal do Património (inventário do PDM)": "Listed in the Municipal Heritage Charter (PDM inventory)",
 "Câmara municipal (serviços de património)": "Municipal council (heritage department)",
