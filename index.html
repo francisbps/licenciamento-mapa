@@ -273,6 +273,7 @@ pre.doc mark { background: transparent; color: var(--red); font-weight: 600; }
 .links a:hover { border-color: var(--brand); transform: translateY(-1px); }
 .links a b { display: block; font-size: 0.93rem; color: var(--brand); }
 .links a span { color: var(--muted); font-size: 0.82rem; }
+.links a span.ent { display: block; margin-top: 4px; font-family: var(--f-mono); font-size: 0.74rem; }
 .foot { font-size: 0.82rem; color: var(--muted); max-width: 90ch; }
 .sc-rodape-fim .legend { margin-top: 12px; }
 .team { display: grid; gap: 0; }
@@ -395,6 +396,7 @@ details.gd summary .count { font-family: var(--f-mono); font-weight: 400; color:
         <button role="tab" aria-selected="true" data-tb="guia">Guia do processo</button>
         <button role="tab" aria-selected="false" data-tb="entidades">Condicionantes e entidades</button>
         <button role="tab" aria-selected="false" data-tb="minutas">Minutas em branco</button>
+        <button role="tab" aria-selected="false" data-tb="manuais">Manuais técnicos</button>
         <button role="tab" aria-selected="false" data-tb="links">Ligações úteis</button>
       </div>
       <div class="tabpanel" id="panelB"></div>
@@ -594,6 +596,7 @@ details.gd summary .count { font-family: var(--f-mono); font-weight: 400; color:
 <div class="toast" id="toast" hidden></div>
 
 <script src="regras.js"></script>
+<script src="manuais.js"></script>
 <script>
 (function () {
   const KEY = "licenciamento-obras-v1";
@@ -1654,6 +1657,7 @@ details.gd summary .count { font-family: var(--f-mono); font-weight: 400; color:
       ["passos", "Passo a passo", `<ol class="steps">${passos(r, state).map(([t, d]) => `<li><div><b>${esc(t)}</b><span>${esc(d)}</span></div></li>`).join("")}</ol>`],
       ["equipa", "Equipa técnica", renderEquipa(r)],
       ["camara", "Regras da câmara", renderCamara()],
+      ["manuais", "Manuais úteis", (() => { const L = manuaisDaObra(state.tipoSel, Object.assign({ pat: ["sim", "conjunto", "zp"].includes((state.q || {}).classificado) }, effCond(state)), state.concelho); return L.length ? `<p class="note">Guias oficiais que se aplicam a este tipo de obra e às condicionantes do local.</p>${manuaisHTML(L)}` : `<p class="note">Sem manuais específicos para este caso. Veja todos na Biblioteca.</p>`; })()],
       ["respostas", "Respostas dadas", resp.length ? `<dl class="resp">${resp.map(([q, l]) => `<dt>${esc(q)}</dt><dd class="${l ? "" : "falta"}">${l ? esc(l) : "sem resposta"}</dd>`).join("")}</dl>` : `<p class="note">Sem perguntas para este tipo de obra.</p>`],
       ["minutas", "Minutas para esta obra", `<div class="minutas">
         <div class="mbar">${order.map((k) => `<button type="button" data-m="${k}" class="${k === minuta ? "on" : ""}">${rec.includes(k) ? '<span class="rec">●</span> ' : ""}${esc(M[k].nome)}</button>`).join("")}</div>
@@ -1684,6 +1688,7 @@ details.gd summary .count { font-family: var(--f-mono); font-weight: 400; color:
         <a href="https://diariodarepublica.pt" target="_blank" rel="noopener"><b>Diário da República</b><span>RJUE consolidado e regulamento municipal</span></a>
       </div>
       <p class="foot" style="margin-top:14px">Procure também o geoportal do município: costuma ter o PDM interativo, a carta de património e o arquivo de processos de obra.</p>`;
+  const manuaisHTML = (L) => `<div class="links">${L.map((x) => `<a href="${x.u}" target="_blank" rel="noopener"><b>${esc(x.n)}</b><span>${esc(x.d)}</span><span class="ent">${esc(x.e)}</span></a>`).join("")}</div>`;
   function renderBib() {
     document.querySelectorAll("#tabsB button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.tb === tabB)));
     let h = "";
@@ -1700,6 +1705,11 @@ details.gd summary .count { font-family: var(--f-mono); font-weight: 400; color:
       const M = minutas(s0, decide(s0));
       h = `<p class="note">Modelos com os campos por preencher a vermelho. Dentro de uma obra, as minutas já vêm preenchidas com os dados dessa obra.</p><div class="mbl">` +
         Object.keys(M).map((k) => `<details><summary>${esc(M[k].nome)}</summary><div class="mhead"><p>${esc(M[k].desc)}</p><button class="btn" type="button" data-copiar="mb-${k}">Copiar texto</button></div><pre class="doc" id="mb-${k}">${M[k].txt}</pre></details>`).join("") + `</div>`;
+    } else if (tabB === "manuais") {
+      const areas = [...new Set(MANUAIS.map((x) => x.a))];
+      h = `<p class="note">Manuais e guias oficiais que ajudam a enquadrar e preparar a obra. As ligações abrem no site de cada entidade, na versão que lá estiver. Dentro de uma obra, o relatório mostra só os que se aplicam.</p>` +
+        areas.map((a, i) => { const L = MANUAIS.filter((x) => x.a === a); return `<details class="gd" ${i === 0 ? "open" : ""}><summary><b>${esc(a)}</b> <span class="count">${L.length}</span></summary>${manuaisHTML(L)}</details>`; }).join("") +
+        `<p class="foot" style="margin-top:14px">Verificados em dezembro de 2026. Se uma ligação deixar de funcionar, procure o título no site da entidade.</p>`;
     } else h = LINKS;
     $("panelB").innerHTML = h;
   }
