@@ -149,6 +149,67 @@ details.req > fieldset { margin-top: 12px; }
 .mbl details { border: 1px solid var(--line); border-radius: var(--r); padding: 10px 14px; margin-bottom: 8px; }
 .mbl summary { cursor: pointer; font-weight: 600; }
 .mbl .mhead { margin-top: 8px; }
+/* Acompanhamento do processo */
+.ac-topo { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 14px; margin-bottom: 12px; }
+.ac-ponto { border: 1px solid var(--line); border-left: 4px solid var(--v, var(--blue)); border-radius: var(--r); padding: 12px 16px; background: var(--panel); }
+.ac-lbl { font-size: 0.75rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); margin: 0; }
+.ac-fase { font-family: var(--f-display); font-size: 1.2rem; margin: 4px 0 6px; }
+.ac-prox { margin: 0 0 10px; font-size: 0.9rem; }
+.ac-prox time, .ac-p time { font-weight: 700; }
+.ac-barra { height: 8px; border-radius: 999px; background: var(--line); overflow: hidden; }
+.ac-barra span { display: block; height: 100%; background: var(--v, var(--blue)); border-radius: 999px; }
+.ac-cont { font-size: 0.82rem; color: var(--muted); margin: 6px 0 0; }
+.ac-campos { display: grid; gap: 8px; align-content: start; }
+.ac-campos label { display: grid; gap: 4px; font-size: 0.82rem; font-weight: 600; }
+.ac-campos input, .ac-campos textarea { font: inherit; font-weight: 400; font-size: 0.92rem; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); }
+.ac-campos textarea { min-height: 58px; resize: vertical; }
+.ac-print { display: none; }
+ol.ac-lista { list-style: none; margin: 10px 0 0; padding: 0; }
+.ac-l { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 10px; position: relative; padding-bottom: 14px; }
+.ac-l::before { content: ""; position: absolute; left: 12px; top: 22px; bottom: 0; width: 2px; background: var(--line); }
+.ac-l:last-child::before { display: none; }
+.ac-mk { width: 18px; height: 18px; margin: 3px 0 0 4px; border-radius: 50%; border: 2px solid var(--muted); background: var(--panel); position: relative; z-index: 1; box-sizing: border-box; }
+.e-feito .ac-mk, .e-lei .ac-mk { background: var(--green); border-color: var(--green); }
+.e-feito .ac-mk::after, .e-lei .ac-mk::after { content: ""; position: absolute; left: 4px; top: 1px; width: 4px; height: 8px; border: solid var(--panel); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.e-agora .ac-mk { border-color: var(--blue); box-shadow: 0 0 0 4px color-mix(in srgb, var(--blue) 25%, transparent); }
+.e-atraso .ac-mk { border-color: var(--red); background: color-mix(in srgb, var(--red) 25%, var(--panel)); }
+.e-talvez .ac-mk, .e-na .ac-mk { border-style: dashed; }
+.e-talvez .ac-c, .e-na .ac-c { opacity: .78; }
+.ac-c { border: 1px solid var(--line); border-radius: var(--r); padding: 10px 14px; background: var(--panel); }
+.e-agora .ac-c { border-color: var(--blue); box-shadow: 0 0 0 1px var(--blue) inset; }
+.e-atraso .ac-c { border-color: var(--red); }
+.ac-h { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 10px; }
+.ac-h b { font-size: 0.98rem; }
+.ac-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.ac-est, .ac-quem { font-size: 0.74rem; font-weight: 700; border-radius: 999px; padding: 1px 9px; white-space: nowrap; }
+.ac-quem { color: var(--muted); border: 1px solid var(--line); }
+.ac-est { color: var(--muted); background: var(--chip-bg, var(--brand-soft)); }
+.e-feito .ac-est, .e-lei .ac-est { color: var(--green); background: color-mix(in srgb, var(--green) 12%, var(--panel)); }
+.e-agora .ac-est { color: var(--blue); background: color-mix(in srgb, var(--blue) 14%, var(--panel)); }
+.e-atraso .ac-est { color: var(--red); background: color-mix(in srgb, var(--red) 12%, var(--panel)); }
+.ac-d { margin: 4px 0 0; font-size: 0.88rem; color: var(--muted); }
+.ac-d .ref { margin-left: 4px; }
+.ac-p { margin: 6px 0 0; font-size: 0.88rem; }
+.ac-av { margin: 6px 0 0; font-size: 0.86rem; padding: 6px 10px; border-radius: 8px; background: color-mix(in srgb, var(--green) 10%, var(--panel)); }
+.ac-av.w { background: color-mix(in srgb, var(--red) 10%, var(--panel)); }
+.ac-in { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; font-size: 0.85rem; }
+.ac-in label { display: inline-flex; gap: 6px; align-items: center; font-weight: 600; }
+.ac-in input[type=date], .ac-in select { width: auto; max-width: 100%; font: inherit; font-weight: 400; padding: 5px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); min-height: 36px; }
+.ac-in .btn { font-size: 0.8rem; padding: 4px 10px; min-height: 36px; }
+.ac-ents { display: grid; gap: 8px; margin-top: 8px; }
+.ac-ent { border: 1px dashed var(--line); border-radius: 8px; padding: 8px 10px; }
+.ac-ent .ac-h b { font-size: 0.9rem; }
+.ac-ent .ac-in { margin-top: 6px; }
+.oacomp { display: grid; grid-template-columns: minmax(0, 1fr) 120px; gap: 4px 12px; align-items: center; font-size: 0.86rem; }
+.oacomp .ac-barra { height: 6px; }
+.oacomp time { font-weight: 700; }
+@media (max-width: 720px) { .ac-topo { grid-template-columns: minmax(0, 1fr); } .oacomp { grid-template-columns: minmax(0, 1fr); } }
+@media print {
+  .ac-in, .ac-campos, .e-talvez { display: none !important; }
+  .ac-topo { grid-template-columns: minmax(0, 1fr); }
+  .ac-print { display: block; font-size: 0.88rem; margin: 6px 0 0; }
+  .ac-l { break-inside: avoid; }
+}
 @media (max-width: 560px) { .resp { grid-template-columns: minmax(0, 1fr); } .resp dd { text-align: left; margin-bottom: 6px; } .rel-dados { grid-template-columns: minmax(0, 1fr); } .rel-dados dd { margin-bottom: 4px; } }
 @media print {
   @page { margin: 16mm 14mm; }
@@ -596,6 +657,7 @@ details.gd summary .count { font-family: var(--f-mono); font-weight: 400; color:
 <div class="toast" id="toast" hidden></div>
 
 <script src="regras.js"></script>
+<script src="acompanhamento.js"></script>
 <script src="manuais.js"></script>
 <script>
 (function () {
@@ -814,8 +876,8 @@ details.gd summary .count { font-family: var(--f-mono); font-weight: 400; color:
       const sub = [o.semTipo ? "tipo de obra por escolher" : nomeDe(TIPOS, o.tipoSel), [o.freguesia, o.concelho].filter(Boolean).join(", "), o.exemplo ? "exemplo fictício" : "", o.atualizado ? "alterada a " + dataPT(o.atualizado) : ""].filter(Boolean).join(" · ");
       const conf = apagarPendente === id;
       return `<li><div class="ot"><button type="button" class="lk" data-o="abrir" data-id="${id}">${esc(tituloObra(o))}</button>${P ? `<span class="proc-tag" style="--v:${P.cor}">${esc(P.nome)}</span>` : `<span class="proc-tag" style="--v:var(--muted)">por preencher</span>`}</div>
-        <div class="os">${esc(sub)}</div>
-        <div class="oa"><button class="btn" type="button" data-o="abrir" data-id="${id}">Editar</button>${P ? `<button class="btn" type="button" data-o="relatorio" data-id="${id}">Relatório</button>` : ""}<button class="btn" type="button" data-o="duplicar" data-id="${id}">Duplicar</button><button class="btn" type="button" data-o="exportar" data-id="${id}">Guardar ficheiro</button><button class="btn${conf ? " primary" : ""}" type="button" data-o="apagar" data-id="${id}">${conf ? "Confirmar: apagar" : "Apagar"}</button></div></li>`;
+        <div class="os">${esc(sub)}</div>${(() => { const E = P && acompDe(o); if (!E) return ""; const at = E.atual, pz = E.prazos[0]; return `<div class="oacomp"><div><span class="ac-lbl">Em que ponto está</span> <b>${at ? esc(at.f.t) : "Processo concluído"}</b>${pz ? ` · <span>próximo prazo</span> ${tempo(pz.data)}` : ""}</div><div class="ac-barra" title="${E.feitas} de ${E.total} fases concluídas"><span style="width:${E.total ? Math.round(E.feitas / E.total * 100) : 0}%;--v:${P.cor}"></span></div></div>`; })()}
+        <div class="oa"><button class="btn" type="button" data-o="abrir" data-id="${id}">Editar</button>${P ? `<button class="btn" type="button" data-o="acompanhar" data-id="${id}">Acompanhar</button><button class="btn" type="button" data-o="relatorio" data-id="${id}">Relatório</button>` : ""}<button class="btn" type="button" data-o="duplicar" data-id="${id}">Duplicar</button><button class="btn" type="button" data-o="exportar" data-id="${id}">Guardar ficheiro</button><button class="btn${conf ? " primary" : ""}" type="button" data-o="apagar" data-id="${id}">${conf ? "Confirmar: apagar" : "Apagar"}</button></div></li>`;
     }).join("") + `</ul>`
       : `<div class="vazio"><p><b>Ainda não tem obras guardadas.</b></p><p class="note">Carregue em “Nova obra” e comece pela morada. Se quiser ver primeiro como funciona, abra um exemplo.</p><button class="btn" type="button" data-o="exemplo">Ver um exemplo</button></div>`;
     h += `<div class="inicio-bib"><span class="note">Só quer consultar?</span><button class="btn" type="button" data-ir="biblioteca">Abrir a biblioteca: guia, entidades e minutas</button></div>`;
@@ -828,6 +890,7 @@ details.gd summary .count { font-family: var(--f-mono); font-weight: 400; color:
     if (o !== "apagar") apagarPendente = null;
     if (o === "abrir") abrirObra(id, "obra");
     else if (o === "relatorio") abrirObra(id, "resumo");
+    else if (o === "acompanhar") { abrirObra(id, "resumo"); setTimeout(() => { const el = $("sec-acomp"); if (el) el.scrollIntoView({ block: "start" }); }, 80); }
     else if (o === "exemplo") novaObra(Object.assign(structuredClone(SAMPLE), { exemplo: true }));
     else if (o === "duplicar") {
       const c = structuredClone(LOJA.obras[id]); c.nomeObra = tituloObra(c) + " (cópia)"; delete c.exemplo;
@@ -1629,6 +1692,91 @@ details.gd summary .count { font-family: var(--f-mono); font-weight: 400; color:
     return out;
   }
 
+  // ---------- Acompanhamento do processo ----------
+  // Fases, prazos e estado de cada obra (acompanhamento.js). As datas ficam em state.acomp.
+  const QUEM = { voce: "Você", camara: "Câmara", entidades: "Entidades" };
+  const dataL = (iso) => iso ? new Date(iso + "T12:00:00").toLocaleDateString(window.I18N && I18N.lang === "en" ? "en-GB" : "pt-PT", { day: "numeric", month: "short", year: "numeric" }) : "";
+  const tempo = (iso) => `<time datetime="${iso}">${esc(dataL(iso))}</time>`;
+  const prazoTxt = (pr) => pr.u === "m" ? `${pr.n} meses` : `${pr.n} dias úteis`;
+  function acompCtx(s, r) { return { tipoSel: s.tipoSel, ents: entidades(s, r).filter((e) => e.k !== "camara").map((e) => ({ k: e.k, ent: e.ent })) }; }
+  function acompDe(o) {
+    try { if (o.semTipo) return null; const c = structuredClone(o); sync(c); const r = decide(c); return Object.assign(Acomp.estado(r.p, acompCtx(c, r), c.acomp), { p: r.p }); } catch (e) { return null; }
+  }
+  function linhaAcomp(L, A) {
+    const f = L.f, dd = A.d || {};
+    let h = `<li class="ac-l e-${L.est}"><div class="ac-mk" aria-hidden="true"></div><div class="ac-c">`;
+    h += `<div class="ac-h"><b>${esc(f.t)}</b><span class="ac-tags"><span class="ac-quem">${QUEM[f.q]}</span><span class="ac-est">${Acomp.ESTADOS[L.est]}</span></span></div>`;
+    h += `<p class="ac-d">${esc(f.d)}${f.b ? `<span class="ref">${esc(f.b)}</span>` : ""}</p>`;
+    if (L.ents) {
+      h += `<div class="ac-ents">` + L.ents.map((E) => `<div class="ac-ent e-${E.est}"><div class="ac-h"><b>${esc(E.ent)}</b><span class="ac-est">${Acomp.ESTADOS[E.est]}</span></div>
+        ${E.limite && !E.r ? `<p class="ac-p"><span>Prazo da entidade:</span> ${tempo(E.limite)}</p>` : ""}
+        ${E.est === "lei" ? `<p class="ac-av">${esc(f.lei)}</p>` : ""}
+        <p class="ac-print">${E.p ? `<span>Pedido a</span> ${tempo(E.p)}. ` : ""}${E.r ? `<span>Resposta a</span> ${tempo(E.r)}. ` : ""}${E.s ? `<span>${esc((Acomp.SENTIDOS.find((x) => x[0] === E.s) || [, ""])[1])}</span>` : ""}</p>
+        <div class="ac-in"><label><span>Pedido</span><input type="date" data-par="${E.k}" data-c="p" value="${E.p}"></label><label><span>Resposta</span><input type="date" data-par="${E.k}" data-c="r" value="${E.r}"></label>
+        <select data-par="${E.k}" data-c="s" aria-label="Sentido do parecer"><option value="">Sentido do parecer…</option>${Acomp.SENTIDOS.map(([v, l]) => `<option value="${v}" ${E.s === v ? "selected" : ""}>${esc(l)}</option>`).join("")}</select></div></div>`).join("") + `</div>`;
+      if (L.desf) h += `<p class="ac-av w">Há um parecer desfavorável. Se for vinculativo, a câmara tem de indeferir: pode alterar o projeto e pedir novo parecer (art. 24.º).</p>`;
+      return h + `</div></li>`;
+    }
+    if (L.est === "feito") return h + `<p class="ac-p ac-print"><span>Feito a</span> ${tempo(L.data)}</p><div class="ac-in"><label><span>Feito a</span><input type="date" data-ac="${f.id}" value="${dd[f.id]}"></label>${L.tarde ? `<span class="ac-est">depois do prazo</span>` : ""}</div></div></li>`;
+    else if (L.est === "lei") h += `<p class="ac-p"><span>Concluído por lei a</span> ${tempo(L.data)}</p><p class="ac-av">${esc(f.lei)}</p>`;
+    else if (L.est === "na") h += `<p class="ac-p"><span>Marcado como não aplicável a esta obra.</span></p>`;
+    else if (L.suspenso) h += `<p class="ac-p"><span>Prazo suspenso até entregar as correções.</span></p>`;
+    else if (L.limite) h += `<p class="ac-p"><span>Prazo:</span> ${tempo(L.limite)} <span class="ac-quem">${prazoTxt(f.pr)}</span></p>${L.est === "atraso" ? `<p class="ac-av w">${esc(f.dl || "O prazo passou.")}</p>` : ""}`;
+    else if (f.pr) h += `<p class="ac-p"><span>Prazo de</span> <span class="ac-quem">${prazoTxt(f.pr)}</span><span>: a data aparece quando a fase anterior tiver data.</span></p>`;
+    else if (f.opc) h += `<p class="ac-p"><span>Se acontecer, indique a data.</span></p>`;
+    if (L.est !== "na" && L.est !== "lei") h += `<div class="ac-in"><label><span>Data</span><input type="date" data-ac="${f.id}" value="${dd[f.id] || ""}"></label>${L.est === "futuro" ? "" : `<button type="button" class="btn" data-ac-hoje="${f.id}">Hoje</button>`}${f.na ? `<button type="button" class="btn" data-ac-na="${f.id}">Não se aplica</button>` : ""}</div>`;
+    else if (L.est === "na") h += `<div class="ac-in"><button type="button" class="btn" data-ac-na="${f.id}">Afinal aplica-se</button></div>`;
+    else if (dd[f.id] === undefined && L.est === "lei") h += `<div class="ac-in"><label><span>Se a câmara respondeu, data</span><input type="date" data-ac="${f.id}" value=""></label></div>`;
+    return h + `</div></li>`;
+  }
+  function renderAcomp(r) {
+    const A = state.acomp || {};
+    const E = Acomp.estado(r.p, acompCtx(state, r), A);
+    const P = PROC[r.p], at = E.atual, pc = E.total ? Math.round((E.feitas / E.total) * 100) : 0;
+    const prox = E.prazos[0];
+    let h = `<div class="ac-topo"><div class="ac-ponto" style="--v:${P.cor}"><p class="ac-lbl">Em que ponto está</p>
+      <p class="ac-fase">${at ? esc(at.f.t) : "Processo concluído"}</p>
+      ${prox ? `<p class="ac-prox"><span>Próximo prazo:</span> ${tempo(prox.data)}${at && prox.id === at.id ? "" : ` <span class="ac-quem">${esc(prox.t)}</span>`}</p>` : at && !E.comecou ? `<p class="ac-prox"><span>Registe a data de cada fase à medida que avança.</span></p>` : ""}
+      <div class="ac-barra" role="progressbar" aria-label="Fases concluídas" aria-valuemin="0" aria-valuemax="${E.total}" aria-valuenow="${E.feitas}"><span style="width:${pc}%"></span></div>
+      <p class="ac-cont">${E.feitas} de ${E.total} fases concluídas</p>
+      ${A.proc ? `<p class="ac-print"><span>Processo n.º</span> <b>${esc(A.proc)}</b></p>` : ""}${A.notas ? `<p class="ac-print">${esc(A.notas)}</p>` : ""}</div>
+      <div class="ac-campos noprint"><label><span>N.º do processo na câmara</span><input type="text" id="acProc" value="${esc(A.proc || "")}" placeholder="ex.: 1234/EDI/2026"></label>
+      <label><span>Notas do processo</span><textarea id="acNotas" placeholder="Gestor do procedimento, contactos, o que ficou combinado…">${esc(A.notas || "")}</textarea></label>
+      ${E.prazos.length ? `<button type="button" class="btn" data-ac-ics="1">Juntar prazos ao calendário (.ics)</button>` : ""}</div></div>
+      <p class="note">Registe as datas à medida que o processo avança: a app calcula os prazos seguintes e diz o que acontece se a câmara ou as entidades não responderem a tempo. Os prazos contam em dias úteis (art. 87.º do CPA), sem feriados municipais. Confirme sempre nas notificações da câmara.</p>`;
+    h += `<ol class="ac-lista">${E.linhas.map((L) => linhaAcomp(L, A)).join("")}</ol>`;
+    return h;
+  }
+  function atualizarAcomp() {
+    const sec = $("sec-acomp"); if (!sec) return;
+    const y = scrollY;
+    sec.querySelector(".ac-corpo").innerHTML = renderAcomp(decide(state));
+    scrollTo(0, y);
+  }
+  function acompSet(fn) { state.acomp = state.acomp || {}; fn(state.acomp); save(); atualizarAcomp(); }
+  $("panel").addEventListener("change", (e) => {
+    const t = e.target;
+    if (t.dataset.ac) acompSet((A) => { A.d = A.d || {}; if (t.value) A.d[t.dataset.ac] = t.value; else delete A.d[t.dataset.ac]; });
+    else if (t.dataset.par) acompSet((A) => { A.par = A.par || {}; const x = (A.par[t.dataset.par] = A.par[t.dataset.par] || {}); if (t.value) x[t.dataset.c] = t.value; else delete x[t.dataset.c]; });
+  });
+  $("panel").addEventListener("input", (e) => {
+    const t = e.target;
+    if (t.id === "acProc" || t.id === "acNotas") { state.acomp = state.acomp || {}; state.acomp[t.id === "acProc" ? "proc" : "notas"] = t.value; save(); }
+  });
+  $("panel").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-ac-hoje],[data-ac-na],[data-ac-ics]"); if (!b) return;
+    if (b.dataset.acHoje) acompSet((A) => { A.d = A.d || {}; A.d[b.dataset.acHoje] = Acomp.hojeISO(); });
+    else if (b.dataset.acNa) acompSet((A) => { A.na = A.na || {}; if (A.na[b.dataset.acNa]) delete A.na[b.dataset.acNa]; else A.na[b.dataset.acNa] = 1; });
+    else if (b.dataset.acIcs) {
+      const E = Acomp.estado(decide(state).p, acompCtx(state, decide(state)), state.acomp);
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([Acomp.ics(tituloObra(state), E.prazos)], { type: "text/calendar" }));
+      a.download = "prazos-obra.ics"; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+      toast("Prazos guardados nas transferências. Abra o ficheiro para os juntar ao calendário.");
+    }
+  });
+
   function render() {
     sync(state);
     renderCond();
@@ -1656,6 +1804,7 @@ details.gd summary .count { font-family: var(--f-mono); font-weight: 400; color:
     const order = [...rec, ...Object.keys(M).filter((k) => !rec.includes(k))];
     const resp = respostas();
     const S = [
+      ["acomp", "Acompanhamento do processo", `<div class="ac-corpo">${renderAcomp(r)}</div>`],
       ["cond", "Condicionantes do local", (ci.length ? condHTML(ci) : `<p class="note">${state.doMapa ? "O mapa não encontrou condicionantes neste local e as respostas não indicam nenhuma." : "Nenhuma condicionante indicada. O local não foi confirmado no mapa."}</p>`) +
         (ativos.length ? `<p class="note" style="margin-top:10px">Onde confirmar nos mapas oficiais:</p><div class="team">${ativos.map((x) => `<div class="m"><div><b>${esc(x.l)}</b><span>${esc(VIEW[x.k].d)}</span></div><a class="tag" href="${VIEW[x.k].u}" target="_blank" rel="noopener">${esc(VIEW[x.k].n)}</a></div>`).join("")}</div>` : "")],
       ["entidades", "Entidades a consultar", renderEntidades(r)],

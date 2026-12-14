@@ -1,9 +1,9 @@
 name: Obras-exemplo
 on:
   push:
-    paths: ["regras.js", "testes/**"]
+    paths: ["regras.js", "acompanhamento.js", "testes/**"]
   pull_request:
-    paths: ["regras.js", "testes/**"]
+    paths: ["regras.js", "acompanhamento.js", "testes/**"]
 jobs:
   testes:
     runs-on: ubuntu-latest
@@ -13,3 +13,4 @@ jobs:
         with:
           node-version: 20
       - run: node testes/obras-exemplo.test.js
+      - run: node testes/acompanhamento.test.js
